@@ -1,0 +1,11 @@
+{
+  "ticker": "MSFT",
+  "overall_verdict": "Full Criteria Pass",
+  "business_quality_score": 97,
+  "business_quality_label": "Pass",
+  "valuation_score": 99,
+  "valuation_label": "Attractive",
+  "fair_value": 76.42,
+  "mos_percent": 63.36,
+  "data_source": "fixture"
+}

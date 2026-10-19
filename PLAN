@@ -1,0 +1,2975 @@
+תוכנית עבודה מלאה – BestInvest
+
+מטרת המוצר
+לבנות אפליקציית השקעות ערך ידידותית למשתמש, בהשראת עקרונות השקעות ערך קלאסיים, שמנתחת מניות, מסבירה את התוצאה בשפה פשוטה, ומציגה אם מניה נראית איכותית, יקרה, הוגנת או אטרקטיבית לקנייה.
+האפליקציה מבוססת על עקרונות השקעות ערך מוכרים (Value Investing) – ניתוח איכות עסקית, מדדי צמיחה, הערכת שווי פנימי ומרווח ביטחון – ואינה משויכת לספר, קורס או מותג ספציפי.
+
+1. חזון המערכת
+האפליקציה תאפשר למשתמש:
+- לחפש מניה לפי סימול.
+- לראות נתונים פיננסיים היסטוריים ל-10 שנים.
+- לקבל חישוב אוטומטי של המדדים המרכזיים.
+- להבין במהירות אם המניה עוברת את תנאי הסינון.
+- לראות הערכת שווי, מחיר יעד ו-Margin of Safety.
+- לסרוק רשימת מניות ולקבל shortlist איכותי.
+
+2. קהל יעד
+- משקיעים מתחילים שרוצים הסבר פשוט וברור.
+- משקיעי Value Investing שמחפשים תהליך חצי-אוטומטי.
+- משתמשים שרוצים סינון ראשוני לפני מחקר מעמיק.
+
+3. מטרות עסקיות
+- MVP עובד תוך זמן קצר.
+- תשתית שניתן להרחיב בהמשך למנויים, watchlist, alerts ו-backtesting.
+- חוויית שימוש פשוטה, מהירה ואמינה.
+- חוויית שימוש חינוכית שמאטה החלטות אימפולסיביות ולא דוחפת את המשתמש ישר ל-"קנייה".
+
+3.1 מיצוב אסטרטגי מומלץ
+- למצב את המוצר כ-**"The Thinking Investor's Tool"** – כלי שעוזר לחשוב לפני השקעה, לא רק לייצר score.
+- לשמר כיתרון תחרותי את `Three Circles Gate`, ההפרדה בין איכות העסק לתמחור, וה-`friction-by-design`.
+- שוק חדירה מומלץ: **עברית + אנגלית** עם התאמה לשוק הישראלי כראש חץ ראשוני, לפני התרחבות גלובלית.
+- יש להתייחס ל-`BestInvest` כ-**working title** בלבד עד לסיום בדיקת סימן מסחר.
+
+4. היקף גרסה ראשונה (MVP)
+בגרסה הראשונה ייכללו:
+- חיפוש מניה בודדת.
+- משיכת נתונים פיננסיים היסטוריים.
+- חישוב ארבעת עמודי הצמיחה (Growth Pillars): EPS, Revenue, Equity, FCF.
+- בדיקת ROIC.
+- בדיקת Debt / FCF.
+- חישוב Fair Value (שווי הוגן) ו-Margin of Safety.
+- חישוב Payback Time (שיטת הערכת שווי משלימה).
+- חישוב Graham Number (מדד תמחור נוסף).
+- הצגת P/E ו-P/B נוכחיים.
+- הצגת נתוני דיבידנד בסיסיים (תשואה, payout ratio).
+- ציון כולל למניה.
+- תצוגת רמזור: ירוק / צהוב / אדום.
+- סריקה בסיסית של רשימת טיקרים.
+
+לא ייכללו ב-MVP:
+- מסחר אוטומטי.
+- חיבור לברוקר.
+- ניהול משתמשים והרשאות.
+- מערכת תשלומים.
+- אלגוריתם חיזוי מתקדם מבוסס ML.
+- תמיכה בבורסה בתל אביב (פורמט דוחות שונה, מטבע ₪, זמינות נתונים חלקית).
+- Sensitivity Analysis אינטראקטיבי (backlog).
+
+הבהרת התאמת המוצר:
+- ה-MVP מיועד בעיקר ל**עסקים בוגרים עם היסטוריה ארוכה** ולא לחברות צמיחה צעירות שעדיין לא בנו 10 שנות fundamentals יציבות.
+- לכן `Fail` או `N/A` עבור חברה צעירה/צומחת **לא אומר בהכרח שהעסק גרוע**, אלא שהכלי אינו מתאים לפרופיל החברה בשלב הזה.
+
+5. סטאק טכנולוגי מומלץ
+- Backend ולוגיקה: Python
+- UI ל-MVP: Streamlit (**prototype UI בלבד**)
+- יעד production לאחר MVP: `React/Next.js + FastAPI`
+- נתונים: **Financial Modeling Prep (FMP) כספק ראשי מהיום הראשון**, ו-`yfinance` כ-fallback לפיתוח/בדיקות בלבד
+- HTTP / concurrency: `asyncio` + `aiohttp` לשכבות provider/service
+- Persistence מקומי: SQLite עבור cache היסטורי ונתוני screener
+- עיבוד נתונים: pandas, numpy
+- גרפים: plotly
+- ולידציה: pydantic
+- בדיקות: pytest + hypothesis
+- הקלטת בקשות בדיקות: vcrpy או fixtures סטטיים
+- קאשינג: Streamlit cache או שכבת cache מקומית + `current_price` TTL של 15 דקות בשעות מסחר
+- ניהול קונפיגורציה: .env + pydantic-settings
+- Observability: `sentry-sdk` החל מ-hardening
+
+ספריות מומלצות נוספות (מסחרית-בטוחות):
+- `aiohttp` (Apache-2.0) – קריאות API אסינכרוניות ל-provider/service layer.
+- `hypothesis` (MPL-2.0) – property-based tests לחישובי CAGR, ROIC ו-valuation.
+- `ruff` (MIT) – lint מהיר, עדיף לפרויקטים חדשים.
+- `scipy` (BSD-3) – חישובים סטטיסטיים עתידיים ל-stability / regressions.
+- `sentry-sdk` (MIT) – error monitoring ב-hardening / pre-beta.
+- `streamlit-aggrid` (MIT) – טבלאות screener חזקות יותר עם sort/filter.
+- `openpyxl` (MIT) – export עתידי ל-Excel.
+- `fpdf2` (LGPL) – דוחות PDF עתידיים.
+
+מדיניות רישוי dependency:
+- להעדיף ספריות ברישוי `MIT`, `BSD`, `Apache-2.0`.
+- מותר להשתמש ב-`LGPL` רק כאשר אין שינוי לספרייה עצמה ובהבנה של תנאי ההפצה.
+- להימנע מ-`GPL` dependencies במוצר מסחרי כדי לא לחייב פתיחת קוד של כל המוצר.
+
+6. ארכיטקטורה מוצעת
+שכבה 1 – Data Providers
+- אחריות: משיכת נתונים **אסינכרונית** מ-`FMP` כספק ראשי ומ-`yfinance` כספק fallback.
+- פלט: מבנה נתונים אחיד, ללא תלות בספק.
+- הערת מימוש קריטית: יש לבנות `provider interface` אחיד ואסינכרוני כדי שאפשר יהיה להחליף בקלות בין `FMP`, `yfinance` או מקור אחר בלי לשנות את שאר המערכת.
+
+שכבה 2 – Data Normalization
+- אחריות: ניקוי ערכים חסרים, המרת שמות שדות, יישור תקופות שנתיות.
+- פלט: DataFrame עקבי ל-10 שנים.
+- חובה לוודא התאמת מטבע בין מחיר המניה לבין הדוחות הכספיים; במקרה של mismatch יש לבצע המרה, או להחזיר שגיאה ברורה עם דגל איכות נתונים.
+- לצורך חישובי CAGR והיסטוריית 10 שנים יש להשתמש רק בנתונים שנתיים סגורים (`Annual`) ולא לערבב `TTM` עם דוחות שנתיים.
+
+שכבה 2.5 – Local Persistence / Historical Cache
+- אחריות: לשמור נתונים היסטוריים שנמשכו כבר מהספק כדי לצמצם קריאות רשת חוזרות.
+- מימוש MVP מומלץ: SQLite מקומי עם timestamp לכל טיקר ולכל סוג נתון.
+- מדיניות: לפני פנייה ל-API, לבדוק אם קיימים נתונים היסטוריים עדכניים מספיק ב-cache המקומי.
+- `current_price` יישמר בנפרד עם TTL של 15 דקות בשעות מסחר, כדי לא להציג מחיר ישן מדי מול valuation.
+- יתרון: הפחתת `HTTP 429`, שיפור ביצועים, ושמירה על יציבות הסריקה.
+
+שכבה 3 – Analysis Engine
+- אחריות: חישובי CAGR, ROIC, Debt/FCF, valuation, score.
+- פלט: אובייקט תוצאות מסודר.
+
+שכבה 4 – Screening Engine
+- אחריות: הרצת אנליזה על רשימת טיקרים, טיפול בשגיאות, דירוג וסינון.
+
+שכבה 5 – Presentation Layer
+- אחריות: מסכים, גרפים, הסברים, צבעים, tooltips ו-summary למשתמש.
+- ב-MVP יש ליישם layouts רספונסיביים ככל האפשר בתוך Streamlit (`st.columns`, כרטיסים ניתנים לשבירה, בדיקות narrow-width).
+
+שכבה 6 – API Layer (הכנה לעתיד)
+- ב-MVP: ה-logic עובד ישירות מ-Streamlit ← Analysis Engine.
+- **הכנה ל-API-first**: כל הקריאות מ-Presentation Layer ל-Analysis Engine יעברו דרך פונקציות service ברורות עם חתימות מוגדרות (לא קריאות ישירות לפונקציות פנימיות).
+- זה מאפשר בעתיד לעטוף את ה-service layer ב-**FastAPI** ולחשוף REST API ללא שינוי ב-logic.
+- מבנה מומלץ: `src/services/analysis_service.py` שמקבל ticker ומחזיר תוצאה מלאה.
+- לא לבנות FastAPI ב-MVP, אלא לוודא שהארכיטקטורה מאפשרת זאת בקלות.
+- יש לכתוב ADR מפורש: **"Streamlit is prototype UI; React + FastAPI is the production target"**.
+
+שכבה 7 – Analytics & Tracking (בסיסי)
+- ב-MVP: logging בסיסי ל-file/SQLite של פעולות משתמש.
+- **מה לעקוב אחרי:**
+  - ticker שנותח (ללא מידע אישי)
+  - זמן ניתוח
+  - verdict שהתקבל
+  - האם המשתמש סימן Circle of Competence
+  - האם המשתמש מילא `business_model_note`
+  - שגיאות שהתרחשו
+- **למה:** להבין אילו מניות נותחות הכי הרבה, אילו שגיאות נפוצות, ולשפר את המוצר.
+- **פרטיות:** אין לשמור מידע מזהה. רק event counters.
+- מימוש: מודול `src/analytics/tracker.py` מינימלי שכותב ל-SQLite table.
+
+שכבה 7.5 – Observability / Data Quality
+- החל מ-hardening: לחבר `Sentry` ל-error tracking.
+- להוסיף dashboard בסיסי ל-`source_confidence`, completeness, וירידת איכות נתונים לטיקרים נפוצים.
+- כשאיכות הנתונים יורדת, להעדיף `Insufficient Data` על פני `Fail` מטעה.
+
+7. מבנה תיקיות מומלץ
+bestinvest/
+- app.py
+- requirements.txt
+- .env.example
+- README.md
+- src/
+	- config/
+		- settings.py
+	- data/
+		- providers.py
+		- normalizer.py
+		- cache.py
+	- analysis/
+		- metrics.py
+		- valuation.py
+		- scoring.py
+		- models.py
+	- screener/
+		- screener.py
+		- universe.py
+	- services/
+		- analysis_service.py
+	- analytics/
+		- tracker.py
+	- ui/
+		- components.py
+		- tooltips.py
+		- charts.py
+	- utils/
+		- logging_utils.py
+		- dates.py
+		- formatters.py
+- tests/
+	- test_metrics.py
+	- test_valuation.py
+	- test_screener.py
+	- test_normalizer.py
+
+8. מודל נתונים מרכזי
+עבור כל מניה יש לשמור לפחות:
+- ticker
+- company_name
+- sector
+- currency
+- current_price
+- market_cap
+- yearly_eps
+- yearly_revenue
+- yearly_equity
+- yearly_fcf
+- yearly_roic
+- yearly_roe אם זמין או מחושב
+- yearly_gross_margin אם זמין או מחושב
+- yearly_current_ratio אם זמין או מחושב
+- yearly_operating_income
+- yearly_tax_expense
+- yearly_pretax_income
+- long_term_debt
+- total_liabilities (לצורך NCAV)
+- cash_and_equivalents
+- shares_outstanding אם זמין
+- yearly_depreciation_amortization (לצורך Owner Earnings)
+- yearly_capex (לצורך Owner Earnings)
+- historical_pe_ratio (מחושב ידנית לכל שנה)
+- book_value_per_share
+- pe_ratio_current
+- pb_ratio_current
+- dividend_yield אם זמין
+- payout_ratio אם זמין
+- dividend_growth_years אם זמין
+- dividend_paid_years אם זמין
+- analyst_growth_estimate אם זמין
+- insider_ownership – signal רשמי, לא "אם זמין"
+- ceo_tenure אם זמין
+- data_last_refreshed_at
+- metadata על איכות הנתונים
+
+תוצאות אנליזה:
+- yoy_change_1y, cagr_3y, cagr_5y, cagr_10y לכל מדד (הערה: לתקופה של שנה אחת יש להציג "YoY Change" ולא "CAGR", כי CAGR של שנה זה פשוט שינוי באחוזים)
+- roic_pass
+- roe_secondary_indicator
+- debt_pass
+- growth_pass
+- dilution_flag
+- moat_proxy_score
+- earnings_stability_score
+- current_ratio_flag
+- sector_reit_flag
+- sector_utility_flag
+- sector_insurance_flag
+- negative_equity_flag
+- negative_invested_capital_flag
+- methodology_mismatch
+- fair_value
+- margin_of_safety_price
+- payback_time_years
+- graham_number
+- ncav_per_share (אם ניתן לחשב)
+- ncav_opportunity_flag
+- pe_graham_pass
+- pb_graham_pass
+- small_cap_flag
+- business_quality_score
+- valuation_score
+- overall_verdict (לפי מטריצת verdict מוגדרת)
+- overall_score_summary
+- passed_rules_count
+- explanation_text
+- g_selected (צמיחה לפני windage)
+- g_final (צמיחה אחרי windage)
+- windage_factor
+- quality_gate_passed
+- owner_earnings (אם ניתן לחשב)
+- benchmark_5y_cagr (למשל S&P 500 context)
+
+אינטראקציה משתמש (user input per analysis):
+- circle_of_competence: boolean (האם המשתמש מבין את העסק)
+- business_model_note: str (במשפט אחד: איך החברה עושה כסף)
+- moat_types_selected: list[str] (סוגי חפיר שנבחרו: Brand, Secret, Toll, Switching, Price)
+- graham_strict_mode: boolean (מצב Defensive Investor מופעל)
+- eps_normalized: boolean (האם נעשה שימוש ב-EPS ממוצע)
+- base_year_normalized: boolean (האם שנת הבסיס/נקודת ההתחלה נורמלה עקב שוק חריג או outlier חד-פעמי)
+
+9. לוגיקה עסקית – הגדרות מומלצות
+ארבעת עמודי הצמיחה (Growth Pillars)
+- לחשב CAGR עבור:
+	- EPS
+	- Sales / Revenue
+	- Equity / Book Value
+	- Free Cash Flow
+
+בדיקת דילול מניות:
+- לבצע `trend check` גם עבור `shares_outstanding`.
+- אם מספר המניות עלה מהותית לאורך 5–10 שנים, להציג `dilution_flag` ולהוריד ניקוד באיכות העסק.
+- אם מספר המניות ירד או נשאר יציב, ניתן להתייחס לכך כסימן חיובי או נייטרלי.
+- אם מספר המניות יורד באופן עקבי לאורך זמן, יש להעניק `buyback_bonus` או בונוס לציון איכות העסק.
+
+בדיקת חפיר כלכלי (`Moat`) באמצעות proxies:
+- להשתמש ב-`ROIC` יציב וגבוה כ-proxy מרכזי ל-Moat.
+- להוסיף `gross_margin_trend` או `gross_margin_stability` כאשר הנתון זמין.
+- להשתמש בסקטור כ-signal משני בלבד, לא כהכרעה יחידה.
+- להחזיר `moat_proxy_score` נפרד כחלק מאיכות העסק.
+
+בדיקת יציבות רווחים (`Earnings Stability`):
+- לא להסתפק רק ב-CAGR של נקודת התחלה ונקודת סוף.
+- לבדוק רציפות רווחים לאורך השנים, במיוחד ב-EPS.
+- אם יש שנים שליליות או תנודתיות חריפה, להוריד ניקוד או לסמן `earnings_stability_fail`.
+
+**מצב Graham Strict (Defensive Investor mode):**
+- אפשר להפעיל מצב "משקיע שמרני" (Defensive Investor) שדורש **0 שנים שליליות ב-EPS** בעשור האחרון.
+- במצב זה: אם יש אפילו שנה אחת עם EPS שלילי, העסק לא עובר את סף `earnings_stability`.
+- בנוסף, במצב זה יש לדרוש **היסטוריית דיבידנדים רציפה ארוכה**: ברירת מחדל `MIN_DIVIDEND_YEARS_GRAHAM = 20`.
+- אם אין לפחות 20 שנות דיבידנד רצופות/מתועדות, המניה לא תיחשב `Defensive Investor Pass` גם אם שאר המדדים טובים.
+- זה flag שהמשתמש יכול להפעיל (toggle בממשק) או שיוגדר כברירת מחדל עבור profil "שמרני".
+- במצב רגיל: מותרות עד שנה-שנתיים שליליות, עם ניקוד מופחת.
+
+בדיקת נזילות (`Current Ratio`):
+- לחשב או למשוך `Current Ratio` כאשר הנתון זמין.
+- סף מעודכן לפי גישה גרהאמית:
+  - `Current Ratio >= 2.0`: **Pass** – נזילות טובה (ברירת מחדל Graham Defensive).
+  - `Current Ratio >= 1.5` ו-`< 2.0`: **Watch** – נזילות סבירה, דגל צהוב.
+  - `Current Ratio < 1.5`: **Fail** – סיכון נזילות, דגל אדום.
+- הסף הקשיח (2.0 כ-pass) מיושם כברירת מחדל; ניתן לשנות בקונפיגורציה.
+
+בדיקת שווי שוק מינימלי (`Market Cap Floor`):
+- Graham ממליץ להימנע מחברות קטנות מדי (high risk, low liquidity).
+- סף ברירת מחדל: `MIN_MARKET_CAP = $2B` (2 מיליארד דולר).
+- חברות מתחת לסף יקבלו `small_cap_flag` ואזהרה: "חברה קטנה מדי עבור Defensive Investor".
+- הסף ניתן לשינוי בקונפיגורציה (`MIN_MARKET_CAP`).
+- אין להכשיל אוטומטית את המניה, אלא להציג את הדגל כהתרעה.
+
+מדדי Graham לתמחור (`Graham Valuation Metrics`):
+Benjamin Graham מגדיר מדדי תמחור פשוטים שחייבים להיכלל ב-MVP:
+- `P/E Ratio`: מכפיל רווח נוכחי. Graham דורש `P/E < 15` כתנאי סביר.
+- `P/B Ratio` (Price to Book): מחיר מול הון עצמי למניה. Graham דורש `P/B < 1.5`.
+- `Graham Number`: כלל הזהב של The Intelligent Investor:
+$$
+Graham\ Number = \sqrt{22.5 \times EPS \times Book\ Value\ Per\ Share}
+$$
+- אם המחיר הנוכחי נמוך מה-Graham Number, המניה עשויה להיות מתומחרת ביותר לפי Graham.
+- המקבילה לכלל: $P/E \times P/B < 22.5$.
+- אם `EPS <= 0` או `Book Value <= 0`, אין לחשב Graham Number; להחזיר `N/A`.
+- מדדי Graham יוצגו כ-**נתוני השוואה נוספים** במסך Valuation, לצד Fair Value ו-MOS, כדי לתת למשתמש פרספקטיבה רחבה יותר.
+
+בדיקת NCAV – Net Current Asset Value (Graham):
+- `NCAV = Current Assets - Total Liabilities` (לא רק current liabilities).
+- `NCAV Per Share = NCAV / Shares Outstanding`.
+- אם `NCAV Per Share > Current Price`, זהו **signal חריג חזק**: החברה נסחרת מתחת לשווי נכסים שוטפים נטו – "net-net" בשפה גרהאמית.
+- NCAV הוא signal נדיר ומאוד בולט; הוא לא תנאי pass/fail אלא **דגל הזדמנות מיוחד** (`ncav_opportunity_flag`).
+- אם `NCAV <= 0`, לא להציג (רוב החברות).
+- אם קיים ונמוך ממחיר השוק, להציג כנתון מידע ב-card נפרד.
+- יש למשוך `total_liabilities` בנוסף ל-`current_liabilities` בשלב Data Fetching.
+
+דיבידנדים (`Dividend Metrics`):
+דיבידנדים הם חלק מרכזי ב-value investing, במיוחד בגישה גרהאמית:
+- `dividend_yield`: תשואת דיבידנד נוכחית.
+- `payout_ratio`: אחוז התשלום מהרווחים לדיבידנדים.
+- `dividend_growth_years`: מספר שנות רצופות של העלאת דיבידנד (אם זמין).
+- `dividend_paid_years`: מספר שנות חלוקת דיבידנד רצופות/מתועדות (אם זמין).
+- `Payout Ratio > 80%`: דגל צהוב – הדיבידנד עלול להיות לא בר-קיימא.
+- `Payout Ratio < 50%` עם תשואה חיובית: סימן חיובי.
+- הדיבידנדים אינם תנאי ל-Pass/Fail ב-MVP, אלא **אינדיקטורי משלים**: יוצגו למשתמש במסך Overview ו-Valuation מבלי להשפיע על ה-score.
+- חברה שלא מחלקת דיבידנד לא תקבל penalty.
+- חריג: ב-`Graham Strict Mode`, `dividend_paid_years >= 20` הופך מ-signal ל-**תנאי קשיח** למשקיע שמרני.
+- בפועל, `dividend_paid_years` לרוב **לא זמין ישירות** מ-`yfinance` ולעיתים גם לא מספקים כלליים כמו `FMP`.
+- לכן ב-MVP יש להחזיר `Insufficient Data for Graham Strict` כאשר הנתון חסר, ולא לנסות לנחש.
+- אם בעתיד יתווסף ספק ייעודי/מקור ידני, ניתן לקדם את הבדיקה מ-optional data ל-strict rule מלא.
+
+בדיקת ניהול (`Management Signals`) – 4 M's:
+בגישות value investing מוכרות, נהוג לבחון 4 ממדים מרכזיים: **Meaning (הבנת העסק), Moat (חפיר כלכלי), Management (ניהול), Margin of Safety (מרווח ביטחון)**.
+ב-MVP אין ניתוח עומק של ניהול, אבל יש להציג signals כמיטב:
+- `insider_ownership`: signal רשמי – אחוז בעלות הנהלה במניה. אם נמוך מ-5% זה סימן חיובי ("סקין בגיים"). נמוך ממש – עדיף יותר.
+- `ceo_tenure`: מנכ"ל ותיק עם track record ארוך הוא סימן חיובי.
+- נתוני ניהול לא ישפיעו על Pass/Fail אלא יוצגו כ-**tooltip/badge** במסך Overview למשתמש כאינפורמציה משלימה.
+
+שער שלושת העיגולים (Three Circles Gate):
+לפי גישת Buffett/Town, יש 3 תנאים הכרחיים לפני שבכלל מגיעים להערכת שווי, ובמוצר נוספה גם **בדיקת הסבר עסקי קצר** כדי להאט החלטות אימפולסיביות:
+1. **Meaning** (Circle of Competence) – המשתמש מבין את העסק.
+2. **Moat** – לעסק יש חפיר כלכלי.
+3. **Management** – הנהלה אמינה (signals בלבד ב-MVP).
+
+- **ב-MVP**: הגייט מוגדר כ-soft gate – אם `circle_of_competence = false`, או `business_model_note` ריק, או `moat_types_selected` ריק, המערכת תציג אזהרה ברורה לפני הצגת Fair Value.
+- זה לא חוסם אוטומטי (המשתמש יכול להתעלם), אבל מוודא שהוא מודע לכך שלא קיים את התנאים.
+- הגייט מוצג כ-checklist ויזואלי בראש מסך Valuation.
+
+בדיקת Circle of Competence – הבנת העסק:
+- בכל ניתוח מניה, יש להציג למשתמש **שאלת checkbox**:
+  "האם אתה מבין את העסק הזה? (Circle of Competence)"
+- התשובה נשמרת כ-`circle_of_competence: boolean` עבור כל ניתוח.
+- בנוסף, יש לדרוש מהמשתמש לכתוב **במשפט אחד**: "איך החברה עושה כסף?"
+- התשובה נשמרת כ-`business_model_note: str` ומשמשת **חיכוך מכוון** נגד לחיצה אימפולסיבית על Analyze / Fair Value.
+- אם השדה ריק או קצר מדי (למשל פחות מ-15 תווים), יש להציג warning: "לפני הערכת שווי, נסח במשפט אחד איך החברה מרוויחה כסף."
+- אם המשתמש מסמן "לא" או לא מסמן כלום:
+  - להציג notification: "Warren Buffett ממליץ להשקיע רק בעסקים שמבינים. שקול ללמוד יותר על החברה לפני השקעה."
+  - הניתוח ממשיך לרוץ אבל ה-disclaimer מוצג בראש.
+- אם `circle_of_competence = false` או `business_model_note` ריק, זה **אינו חוסם** את כל הניתוח, אבל כן מפעיל אזהרה חזקה ב-Three Circles Gate.
+- ב-Screener ו-Watchlist: לסמן checkbox זה כ-"טרם נבדק" כברירת מחדל.
+
+בחירת סוג חפיר כלכלי (5 Moat Types):
+- בנוסף ל-`moat_proxy_score` האוטומטי (מבוסס ROIC, Gross Margin), להציג למשתמש **בחירת סוג חפיר** ידנית:
+  1. **Brand** – מותג חזק (Coca-Cola, Apple)
+  2. **Secret** – סוד טכנולוגי/פטנטים (Intel, Pfizer)
+  3. **Toll** – דמי מעבר / מונופול גיאוגרפי (מים, חשמל, תשתיות)
+  4. **Switching** – עלויות מעבר גבוהות (Microsoft, Oracle)
+  5. **Price** – יתרון מחיר בר-קיימא (Walmart, Costco)
+- המשתמש יכול לבחור **0 עד 5 סוגים** (multi-select checkboxes).
+- התוצאה נשמרת כ-`moat_types_selected: list[str]` לכל ניתוח.
+- אם המשתמש לא בחר אף סוג:
+  - להציג notification: "לא זוהה חפיר כלכלי ברור – זאת אזהרה לפי עקרונות השקעות ערך."
+- אם בחר לפחות סוג אחד: להציג badge "Moat: Brand, Switching" וכו'.
+- זה **לא משפיע על business_quality_score** (שנשאר אוטומטי), אלא מוצג כ-**אינפורמציה משלימה למשתמש** ומשמש ב-Three Circles Gate.
+
+הערכות אנליסטים (`Analyst Growth Estimates`):
+- yfinance מספק `growth_estimates` / `analyst_price_targets`.
+- כאשר זמין, להשתמש כ-**cross-reference** לשיעור הצמיחה ההיסטורי.
+- אם הערכת האנליסטים חורגת ממסקנת ה-CAGR ההיסטורי ביותר מ-50%, זה נימוק ל-`growth_divergence_flag`.
+- אם הנתון חסר, לסמן `analyst_data_missing` ולהסתמך על היסטוריה בלבד.
+
+ספי מעבר ראשוניים:
+- Growth Pillars טוב: CAGR של 10% ומעלה ב-5 או 10 שנים.
+- ROIC טוב: מעל 15% לאורך רוב השנים.
+- Debt to FCF טוב: כיסוי חוב ב-3–4 שנים או פחות.
+- Margin of Safety: מחיר קנייה רצוי = 50% מ-Fair Value.
+- דילול מניות מהותי: עלייה מצטברת של יותר מ-10%–15% ב-`shares_outstanding` על פני 10 שנים תיחשב דגל צהוב או אדום, בהתאם לעוצמה.
+- Gross Margin יציב או משתפר: סימן חיובי ל-`moat_proxy_score`.
+- Earnings Stability טובה: ללא שנים שליליות רבות וללא תנודתיות חריפה מדי לאורך 10 שנים.
+- Current Ratio מתחת 1.5: דגל אדום (Fail); 1.5–2.0: דגל צהוב (Watch); 2.0 ומעלה: Pass.
+- P/E נוכחי מעל 15: דגל צהוב לפי Graham.
+- P/B נוכחי מעל 1.5: דגל צהוב לפי Graham.
+- $P/E \times P/B < 22.5$: מתומחר לפי כלל הזהב של Graham.
+- Payout Ratio מעל 80%: דגל צהוב; מתחת 50% עם תשואה: חיובי.
+- ב-`Graham Strict Mode`: לפחות 20 שנות דיבידנד רצופות אם הנתון זמין; אם הנתון חסר – `Insufficient Data` ולא `Pass`.
+
+טבלת משקלים ראשונית – `business_quality_score` (draft ל-MVP):
+- Growth Pillars: `25%`
+- ROIC / ROE fallback: `20%`
+- Earnings Stability: `15%`
+- Debt / FCF: `15%`
+- Moat proxies (`gross_margin_trend`, moat_proxy_score): `10%`
+- Current Ratio / Liquidity: `5%`
+- Dilution / buyback behavior: `5%`
+- Sector / methodology adjustments ו-data quality modifiers: `5%`
+- סך הכל: `100%`
+
+טבלת משקלים ראשונית – `valuation_score` (draft ל-MVP):
+- Current Price vs MOS: `40%`
+- Current Price vs Fair Value: `25%`
+- Payback Time: `15%`
+- Graham metrics (`Graham Number`, `P/E`, `P/B`): `10%`
+- Margin / confidence modifiers (data quality, valuation fallback usage): `10%`
+
+ספי ציון מפורשים:
+- `business_quality_score >= 70` → `Pass`
+- `business_quality_score >= 40` ו-`< 70` → `Watch`
+- `business_quality_score < 40` → `Fail`
+- `valuation_score >= 70` → `Attractive`
+- `valuation_score >= 40` ו-`< 70` → `Fair`
+- `valuation_score < 40` → `Overpriced`
+- `QUALITY_GATE_THRESHOLD = 40` נשאר סף מינימום לחישוב valuation, אבל `Pass/Watch/Fail` נקבעים לפי הטווחים למעלה.
+
+מטריצת verdict – איכות עסק × תמחור:
+הטבלה הבאה מגדירה את ה-verdict הסופי למניה על פי שני צירים:
+
+| Business Quality \ Valuation | Attractive (MOS+) | Fair | Overpriced |
+|------------------------------|-------------------|------|------------|
+| Pass (עסק איכותי) | **Full Criteria Pass** | **Watch – חכה למחיר אטרקטיבי** | **Watch – עסק טוב אך יקר** |
+| Watch (גבולי) | **Partial Criteria Match** | **Watch** | **Fail – לא עומד בקריטריונים** |
+| Fail (עסק חלש) | **Fail – מחיר זול לא מפצה על איכות נמוכה** | **Fail** | **Fail** |
+
+- כל verdict מלווה בהסבר טקסטואלי קצר שמסביר גם את האיכות וגם את התמחור.
+- חשוב להדגיש: **עסק טוב במחיר יקר שונה ממחיר זול לעסק חלש**.
+- Verdict זה לב ה-UX – הוא מה שהמשתמש רואה ראשון במסך Overview.
+
+כללים חשובים:
+- אם יש פחות מדי שנים תקינות, לסמן את המדד כ-Insufficient Data.
+- אם ערכים שליליים שוברים CAGR קלאסי, להשתמש במדיניות מפורשת ולא לנסות "להכריח" נוסחה מתמטית לא תקפה.
+- אם שנת הבסיס בחישוב היא שלילית או אפסית ב-EPS / FCF, ברירת המחדל ב-MVP תהיה `Fail` או `N/A` עם הסבר ברור, בהתאם להקשר.
+- עבור מנוע השקעות ערך, חברה עם רווחיות היסטורית שלילית ולא יציבה לא תיחשב כחברה שעומדת בקריטריון צמיחה עקבית.
+- אם היסטוריית הרווחים תנודתית מאוד, אין להסתמך על CAGR לבדו לצורך Pass.
+- לא להציג ביטחון שווא כשאיכות הנתונים נמוכה.
+- עבור חברות early-stage / high-growth ללא 10 שנות היסטוריה נקייה, יש להציג "Not suitable for this methodology yet" במקום שפה שמרמזת שהעסק חלש.
+
+מדיניות CAGR מומלצת ל-MVP:
+- אם `beginning_value > 0` וגם `ending_value > 0` → לחשב CAGR רגיל.
+- אם `beginning_value <= 0` → ברירת המחדל היא לא לחשב CAGR קלאסי; להחזיר `N/A` ולסמן `growth_stability_fail`.
+- חריג שמותר לטפל בו: **שנת בסיס חריגה/חד-פעמית** (למשל שנת קורונה או מחיקה חשבונאית חד-פעמית) כאשר שאר הסדרה חיובית והעסק נראה יציב.
+- במקרה כזה מותר לחשב `normalized_beginning_value` כממוצע של 3 שנים חיוביות סמוכות/אחרונות רלוונטיות, ולסמן `base_year_normalized = true` יחד עם `reason_code = one_off_shock_normalization`.
+- אין לבצע נרמול כזה אוטומטית אם יותר מ-2 שנים מתוך חלון הייחוס שליליות או אם גם הסוף וגם ההתחלה שבורים – במקרה כזה נשארים עם `N/A`.
+- אם `ending_value <= 0` כאשר נקודת ההתחלה חיובית → להחזיר צמיחה שלילית מהותית או `Fail`, בהתאם לסוג המדד.
+- חובה לשמור `reason_code` או `explanation_text` שמתאר למה לא חושב CAGR.
+
+10. נוסחאות עבודה מומלצות
+CAGR:
+$$
+CAGR = \left(\frac{Ending\ Value}{Beginning\ Value}\right)^{\frac{1}{n}} - 1
+$$
+
+Debt to FCF Years:
+$$
+Debt\ Years = \frac{Long\ Term\ Debt}{Current\ Free\ Cash\ Flow}
+$$
+
+ROIC – הגדרה מומלצת ל-MVP:
+$$
+ROIC = \frac{NOPAT}{Invested\ Capital}
+$$
+
+הגדרת NOPAT:
+$$
+NOPAT = Operating\ Income \times (1 - Effective\ Tax\ Rate)
+$$
+
+- `Effective Tax Rate` יחושב כ-`Income Tax Expense / Pre-Tax Income` מתוך הדוחות הכספיים.
+- אם `Pre-Tax Income <= 0` או שהנתון חסר, יש להשתמש ב-statutory rate שמרני של `21%` (US) ולסמן `tax_rate_estimated` ב-flags.
+- אם `Operating Income` חסר, ניתן להשתמש ב-`Net Income + Interest Expense + Tax` כקירוב, אך יש לסמן `nopat_approximated`.
+
+הגדרת Invested Capital:
+$$
+Invested\ Capital = Total\ Equity + Long\ Term\ Debt - Cash
+$$
+
+טיפול ב-Invested Capital שלילי או אפסי:
+- אם `Invested Capital <= 0` (למשל חברות עם מזומן גדול מסך ההון והחוב, כמו Apple בתקופות מסוימות), ROIC הופך לחסר משמעות מתמטית.
+- במקרה כזה, לא לחשב ROIC; להחזיר `N/A` עם flag `negative_invested_capital`.
+- להשתמש ב-`ROE` כאינדיקטור חלופי ולציין את המגבלה.
+
+טיפול בהון עצמי שלילי:
+- חברות עם הון עצמי שלילי (למשל Starbucks, McDonald's אחרי buybacks מסיביים) שוברות את חישוב ROIC, ROE, P/B, ו-Current Ratio.
+- זה לא edge case נדיר – אלה חברות ענק נפוצות.
+- מדיניות: לסמן `negative_equity_flag`, לדלג על מדדים שתלויים בהון חיובי, ולהציג אזהרה ברורה למשתמש.
+- ניתן להסתמך על `FCF Yield` או `Earnings Yield` כחלופות להערכת רווחיות במקרים אלו.
+
+ROE – אינדיקטור משני:
+$$
+ROE = \frac{Net\ Income}{Shareholders'\ Equity}
+$$
+
+Fair Value (שווי הוגן) – גרסה פשוטה ל-MVP:
+1. לבחור שיעור צמיחה שמרני ל-EPS.
+2. להקרין EPS בעוד 10 שנים.
+3. להכפיל ב-Future P/E.
+4. להוון להיום לפי תשואה נדרשת.
+
+הגדרת EPS₀ – איזה EPS משמש כנקודת מוצא:
+- `EPS₀` מוגדר כ-**EPS השנתי הסגור האחרון** (Annual, לא TTM).
+- אם ה-EPS השנתי האחרון חריג (שלילי, או חד-פעמי גבוה/נמוך), מומלץ להשתמש ב-**ממוצע EPS של 3 השנים האחרונות** כ-normalized EPS, ולסמן `eps_normalized` ב-flags.
+- לחברות ציקליות עדיף ממוצע מנורמל של 5 שנים.
+- אין להשתמש ב-TTM EPS כ-EPS₀ לצורך Fair Value כדי לשמור על עקביות עם מדיניות Annual-only.
+
+הגדרות קשיחות ל-MVP:
+- תשואה נדרשת (`MARR`) תהיה ברירת מחדל של `15%`.
+- ב-MVP ה-`MARR` נשאר קשיח לשם פשטות והשוואתיות.
+- בגרסה הבאה יש לאפשר `MARR` שמושפע מ-`risk_free_rate` (למשל תשואת אג"ח ממשלתי ארה"ב) בתוספת premium קבוע.
+
+כלל בחירת שיעור צמיחה `g` – הגדרה מפורשת:
+- לפי Phil Town, `g` נבחר כ-**ערך שמרני** מבין מספר קלטים.
+- הכלל ל-MVP:
+$$
+g = \min(Equity\ CAGR_{5Y},\ EPS\ CAGR_{5Y},\ Revenue\ CAGR_{5Y},\ Analyst\ Growth\ Estimate,\ MAX\_GROWTH\_CAP)
+$$
+- אם `Analyst Growth Estimate` לא זמין, יש לדלג עליו ולהשתמש בשלושת המדדים ההיסטוריים בלבד.
+- `MAX_GROWTH_CAP` יוגדר בקונפיגורציה עם ברירת מחדל של `25%`. ערכי צמיחה מעל ל-cap ייחתכו אוטומטית.
+- אם כל הקלטים שליליים או `N/A`, אין לחשב Fair Value; יש להחזיר `N/A` עם הסבר.
+- עדיפות לשימוש ב-`Equity CAGR` כמדד מרכזי, כי הוא מייצג את צמיחת הערך הפנימי של העסק לפי עקרונות השקעות ערך.
+- אם יש פער גדול בין המדדים (למשל EPS צומח 30% אבל Equity צומח 5%), יש לבחור את הנמוך ולסמן `growth_divergence_flag`.
+
+מקדם Windage (שמרנות נוספת):
+- לאחר בחירת `g` לפי הכלל למעלה, יש להפעיל **מקדם Windage** שמוריד את הצמיחה הצפויה כדי לייצר מרווח ביטחון נוסף:
+$$
+g_{final} = g_{selected} \times 0.75
+$$
+- הרציונל: תחזיות צמיחה היסטוריות נוטות להיות אופטימיות מדי. מקדם 0.75 מבטיח שה-Fair Value מחושב על בסיס שמרני.
+- ה-Windage factor (0.75) יוגדר כפרמטר בקונפיגורציה (`WINDAGE_FACTOR = 0.75`) כדי לאפשר התאמה עתידית.
+- ב-UI יש להציג גם את `g_selected` (לפני windage) וגם את `g_final` (אחרי windage) לשקיפות.
+- כיוון עתידי מומלץ: `dynamic windage` בטווח `0.65–0.85` לפי `business_quality_score`, יציבות הרווחים, strength של moat, ואיכות הנתונים.
+- דוגמה למדיניות עתידית:
+  - איכות גבוהה מאוד + נתונים חזקים → `0.85`
+  - איכות בינונית → `0.75`
+  - איכות גבולית / תנודתיות גבוהה → `0.65`
+- ב-MVP נשארים עם ערך קשיח לצורך פשטות, אך הארכיטקטורה והקונפיגורציה צריכות לאפשר מעבר קל ל-mode דינמי.
+
+שער איכות (Quality Gate) לפני חישוב Fair Value:
+- **אין לחשב Fair Value לעסק שלא עמד בסף איכות מינימלי.**
+- אם `business_quality_score < QUALITY_GATE_THRESHOLD` (ברירת מחדל: 40/100), המערכת:
+  - לא תחשב Fair Value, MOS, או Payback Time.
+  - תציג הודעה: "העסק לא עומד בסף איכות מינימלי – לא מומלץ לבצע הערכת שווי."
+  - תציג את ציון האיכות והסיבות לכישלון.
+- `QUALITY_GATE_THRESHOLD` יוגדר בקונפיגורציה.
+- הרציונל: אין טעם לחשב "מחיר הוגן" לעסק גרוע – זה מטעה את המשתמש.
+
+- `Future P/E` יחושב לפי הכלל:
+
+$$
+Future\ P/E = \min(Historical\ Median\ P/E, 2 \cdot g_{percent}, MAX\_PE\_CAP)
+$$
+
+- עדיפות ל-`Historical Median P/E` על פני ממוצע, כדי לצמצם עיוותים משנים חריגות.
+- אם אין `Historical Median P/E` אמין, יש להשתמש ב-fallback שמרני מוגדר בקונפיגורציה.
+- `MAX_PE_CAP` יוגדר בקונפיגורציה, עם ברירת מחדל שמרנית של `25` או `30`.
+- אם `g` שלילי, אפסי או לא אמין, אין לחשב Fair Value אגרסיבי; יש להחזיר `N/A` או valuation שמרני במיוחד עם הסבר.
+
+חישוב Historical Median P/E – מכניקה מפורשת:
+- yfinance לא מספק את P/E היסטורי ישירות לכל שנה.
+- יש לחשב ידנית: עבור כל שנה שבה $EPS > 0$, לחשב $P/E_{year} = \frac{Average\ Annual\ Price_{year}}{EPS_{year}}$.
+- `Average Annual Price` יחושב כממוצע של מחיר סגירה גבוה ונמוך שנתיים, או כממוצע מחירי סגירה חודשיים.
+- שנים שבהן $EPS \leq 0$ יוחרגו מהחישוב.
+- אם נותרו פחות מ-3 שנים עם P/E תקף, יש להשתמש ב-fallback שמרני.
+- Median עדיף על ממוצע כי הוא עמיד יותר לשנים חריגות.
+
+Payback Time – שיטת הערכה נוספת:
+- Payback Time הוא שיטה נוספת שמשלימה את Fair Value.
+- הרעיון: כמה שנות FCF צריך כדי "להחזיר" את מחיר הרכישה הנוכחי.
+$$
+Payback\ Time: \text{מספר השנים עד ש-}\sum_{i=1}^{n} FCF_0 \cdot (1+g)^i \geq Market\ Cap
+$$
+- `Market Cap` = מחיר נוכחי × מניות במחזור.
+- `g` = אותו שיעור צמיחה שמרני שנבחר עבור Fair Value.
+- אם `Payback Time <= 8 שנים`: אטרקטיבי.
+- אם `Payback Time` בין 8 ל-12: Watch.
+- אם `Payback Time > 12` או לא ניתן לחשב: Fail.
+- שיטה זו אינטואיטיבית יותר למתחילים ותוצג ב-UI לצד Fair Value.
+
+Owner Earnings – מדד Buffett משלים:
+- Warren Buffett מגדיר "Owner Earnings" כמדד אמיתי יותר מ-FCF הסטנדרטי:
+$$
+Owner\ Earnings = Net\ Income + Depreciation\ \&\ Amortization - Maintenance\ CapEx
+$$
+- **Maintenance CapEx** (הוצאות הון לתחזוקה) שונה מ-Growth CapEx. מכיוון שקשה להפריד אותם, ברירת מחדל ל-MVP:
+  - `Maintenance CapEx ≈ Depreciation & Amortization` (הנחה שמרנית).
+  - לכן, `Owner Earnings ≈ Net Income` כאשר D&A מכסה את Maintenance CapEx.
+- אם יש נתון מפורט יותר (מדוחות כספיים), יש להשתמש בו.
+- Owner Earnings יוצגו כ-**מדד נוסף** לצד FCF ב-UI, לא כתחליף.
+- יש לחשב: `owner_earnings = net_income + depreciation - capex` (גרסה פשטנית).
+- אם `Depreciation` לא זמין, לסמן `owner_earnings = N/A`.
+- Owner Earnings משמשים את Buffett להבנת כוח הרווח האמיתי לאורך זמן – נמוך יותר מ-FCF כאשר יש growth CapEx גבוה.
+- חשוב להציג Tooltip ברור: בחברות asset-light / software / platforms, `D&A` עלול להיות גבוה מ-`Maintenance CapEx` האמיתי, ולכן Owner Earnings המחושב כאן עלול להיות **מנופח או לא מדויק**.
+- לכן ב-MVP Owner Earnings יוצג כ-**estimate חינוכי**, לא כמדד הכרעה יחיד.
+
+המלצת Hold/Sell – הנחיית Buffett:
+- Buffett אומר: "תקופת ההחזקה המועדפת עליי היא לנצח."
+- עבור מניות שעברו Pass (עסק איכותי + מחיר אטרקטיבי), המערכת תציג הנחייה:
+  - **"Buy and Hold"** – "עסק זה עומד בכל הקריטריונים. אלא אם כן יש שינוי מהותי באיכות העסק, ההמלצה היא להחזיק לטווח ארוך."
+- **מתי לשקול מכירה** (יוצגו כ-checklist):
+  1. העסק איבד את החפיר הכלכלי שלו (`moat deterioration`).
+  2. ההנהלה השתנתה לגרוע (`management change`).
+  3. בית ההשקעות מצא הזדמנות טובה יותר באותו סיכון.
+- זה **לא** signal אוטומטי, אלא **תוכן חינוכי** שמוצג בכרטיס ייעודי ב-Verdict / Summary .
+
+באופן כללי:
+$$
+Future\ EPS = EPS_0 \cdot (1+g)^{10}
+$$
+
+$$
+Future\ Price = Future\ EPS \cdot Future\ P/E
+$$
+
+$$
+Fair\ Value = \frac{Future\ Price}{(1+r)^{10}}
+$$
+
+$$
+MOS = 0.5 \cdot Fair\ Value
+$$
+
+עבור ה-MVP:
+$$
+r = 0.15
+$$
+
+הערת UX חשובה:
+- יש להציג למשתמש בצורה גלויה שה-`Fair Value` מבוסס על `MARR = 15%` כברירת מחדל, ושזו הנחת valuation שמרנית שניתנת לשינוי בעתיד.
+- ב-UI מומלץ להציג `MARR` גם כ-slider לימודי, עם ברירת מחדל `15%`, כדי לאפשר למשתמש להבין את השפעת שיעור ההיוון על השווי.
+- בכל מקום שבו מוצג `Fair Value`, יש להוסיף טקסט קבוע: **"הערכה מבוססת הנחות — לא ערך מוחלט"**.
+
+11. מסכי המערכת
+מסך 1 – Home / Search
+- שדה חיפוש טיקר.
+- כפתור Analyze.
+- מניות נפוצות לדוגמה.
+- כותרת Hero מרכזית עם מיתוג `BestInvest`.
+- תת-כותרת קצרה שמסבירה את מטרת המוצר בשפה פשוטה.
+- אזור quick picks לטיקרים נפוצים.
+- disclaimer בולט בתחתית המסך.
+- יש להחליט מוקדם אם ה-MVP הוא **אנגלית בלבד**, **עברית בלבד**, או **דו-לשוני**; ההמלצה ל-MVP: אנגלית במונחי UI הראשיים עם explanations/tooltips בעברית לקהל המקומי.
+
+מסך 2 – Company Overview
+- שם חברה, סימול, סקטור, מחיר נוכחי.
+- סטטוס כללי: Pass / Watch / Fail.
+- הסבר קצר בשפה פשוטה.
+- הצגה נפרדת של `Business Quality` מול `Valuation`.
+- אזור hero עם verdict מרכזי וציון כללי.
+- כרטיס score ויזואלי או KPI בולט.
+- summary ברור בסגנון "עסק איכותי / מחיר הוגן / דורש מעקב".
+- quick KPIs לשורה ראשונה: `EPS Growth`, `Revenue Growth`, `ROIC`, `Debt/FCF`, `Dilution`.
+- אם המניה לא מתאימה למתודולוגיה (למשל חברה צעירה מדי או סקטור חריג), להציג badge נפרד: `Methodology Mismatch` במקום שפת כישלון גורפת.
+
+מסך 3 – Value Analysis Dashboard
+- כרטיס לכל מדד עם רמזור.
+- Tooltip הסבר לכל מונח.
+- טבלה היסטורית ל-10 שנים.
+- לכלול גם `Earnings Stability`, `Gross Margin Trend`, ו-`Current Ratio` אם קיימים.
+- כרטיסי metric אחידים עם badge של `Pass / Watch / Fail / N/A`.
+- micro-visualization קטנה לכל מדד, למשל sparkline של מגמה רב-שנתית.
+- טבלת CAGR לפי `1Y`, `3Y`, `5Y`, `10Y`.
+- expandable section לטבלת raw data היסטורית מלאה.
+
+מסך 4 – Valuation
+- גרף של מחיר נוכחי מול Fair Value ומול MOS.
+- טקסט מסביר: overpriced / fairly valued / attractive.
+- גילוי נאות על הנחות valuation: `MARR`, `Future P/E`, ו-fallbacks אם הופעלו.
+- visualization ברור של שלושת המחירים המרכזיים: `Current Price`, `Fair Value`, `MOS Price`.
+- הצגת `Payback Time` לצד Fair Value – שיטה אינטואיטיבית יותר למתחילים.
+- הצגת Graham Number כמדד תמחור נוסף לצד Fair Value.
+- הצגת P/E ו-P/B נוכחיים עם badge של Graham-compatible.
+- כרטיס פרמטרי valuation נפרד: `Current EPS`, `g`, `Future P/E`, `MARR`, `Future EPS`, `Future Price`.
+- verdict box שמסכם את משמעות התמחור בשפה פשוטה.
+- אזור Three Circles ברור לפני ה-valuation: checkbox של הבנת העסק + שדה "איך החברה עושה כסף" + בחירת Moat types.
+- benchmark context בסיסי: להציג השוואת `5Y stock CAGR` של המניה מול `S&P 500 CAGR` לאותה תקופה, כמידע לימודי בלבד.
+
+מסך 4.1 – Checklist Mode (מצב לימודי)
+- מצב אופציונלי שבו המשתמש עובר שלב-שלב: Business Quality → Understanding → Moat → Management signals → Valuation.
+- כל שלב דורש אישור קצר לפני המעבר לשלב הבא.
+- המטרה היא לחזק שימוש חינוכי ולהאט קפיצה אימפולסיבית ל-Fair Value.
+
+מסך 5 – Screener
+- העלאת רשימת טיקרים או בחירה מ-universe מוכן.
+- טבלת תוצאות עם מיון וסינון.
+- פס התקדמות וסטטוס חי בזמן ריצה, למשל: "מנתח מניה 3 מתוך 20".
+- תוצאות הסריקה יישמרו ב-`session_state` כדי למנוע ריצה חוזרת מיותרת בכל אינטראקציה.
+- action bar עם `Import CSV`, `Start Scan`, ו-`Export CSV`.
+- טבלת תוצאות שמבליטה בנפרד `Business Quality` מול `Valuation`.
+- לחיצה על שורה בטבלה צריכה לאפשר drill-down למניית יעד.
+- progress state צריך להרגיש חי, לא סטטי, גם בזמן סריקה ארוכה.
+
+11.1. מסמך עיצוב מנחה
+- קיים mockup חזותי ב-[bestinvest-ui-mockup.jsx](bestinvest-ui-mockup.jsx).
+- ה-mockup ישמש reference design מחייב עבור MVP, כל עוד אינו סותר דרישות פונקציונליות אחרות במסמך.
+- מטרת ההטמעה אינה להעתיק React אחד-לאחד, אלא לתרגם את השפה העיצובית, ההיררכיה הוויזואלית והזרימה למסכי Streamlit.
+- בכל פער בין mockup לבין backend, יש להעדיף אמינות נתונים, אך לשמר את חוויית המשתמש והעיצוב ככל האפשר.
+
+12. UX / UI עקרונות
+- שפה פשוטה, לא רק מונחים מקצועיים.
+- צבעים עקביים:
+	- ירוק = עבר
+	- צהוב = גבולי
+	- אדום = לא עבר
+	- אפור = אין מספיק נתונים
+- ליד כל מדד להוסיף "מה זה אומר?".
+- להוסיף summary של 3 שורות לכל מניה.
+- להציג גם את הנתון וגם את המשמעות שלו.
+- להפריד בצורה ברורה בין "איכות העסק" לבין "אטרקטיביות המחיר" כדי לא לבלבל בין חברה טובה לבין תמחור יקר.
+- להבהיר כשציון איכות העסק מושפע מ-`Moat proxies`, יציבות רווחים, או נזילות חלשה.
+- להשתמש ב-`st.session_state` בכל flow של screener, selection ומעבר בין תצוגות כדי למנוע אובדן תוצאות.
+
+עקרונות עיצוב מתוך ה-mockup:
+- Dark theme כברירת מחדל עם contrast גבוה.
+- accent color מרכזי בגוון טורקיז/ירקרק עבור פעולות חיוביות ומיתוג.
+- צבע אזהרה כתום, צבע כשל אדום, וצבע ניטרלי אפור-כחול.
+- כרטיסים עם פינות מעוגלות, גבולות עדינים, ו-top accent line עבור סטטוס.
+- typography משולבת: כותרות אלגנטיות, מספרים/טיקרים בפונט מונוספייס, וטקסטי הסבר בפונט קריא.
+- badge/ribbon ויזואלי קצר עבור `Pass`, `Watch`, `Fail`, `N/A`.
+- sticky top navigation כאשר יש ticker פעיל.
+- footer קבוע עם disclaimer לימודי.
+
+עקרונות היררכיה ויזואלית:
+- במסך overview חייב להיות hero section בולט לפני כל הטבלאות.
+- KPI cards צריכים להופיע מעל טבלאות מפורטות.
+- טבלאות כבדות יגיעו אחרי summary, לא לפניו.
+- כל מסך צריך לענות מהר על השאלה המרכזית שלו:
+	- Home: מה האפליקציה עושה ואיך מתחילים
+	- Overview: האם זו חברה טובה ובאיזה מחיר
+	- Metrics: למה היא קיבלה את הציון הזה
+	- Valuation: איך נראה התמחור מול השווי
+	- Screener: אילו מניות עברו סינון ראשוני
+
+עקרונות RTL / LTR:
+- טקסט הסבר בעברית יוצג ב-RTL.
+- tickers, מספרים, מטבעות ואחוזים יוצגו ב-LTR או בפורמט ניטרלי קריא.
+- בשדות input של ticker יש לשמור על `LTR` גם כאשר שאר המסך בעברית.
+- כל מסכי ה-MVP צריכים להיבדק גם ברוחב narrow/mobile browser כדי למנוע שבירת layout בסיסית כבר ב-Streamlit.
+
+רכיבי UI מחייבים ל-MVP:
+- `Traffic Light Badge`
+- `Metric Card`
+- `Tooltip / Help Icon`
+- `Progress Bar`
+- `Score Summary Card`
+- `Valuation Comparison Card`
+- `Historical Data Table`
+- `Screener Results Table`
+
+התנהגות אינטראקטיבית מחייבת:
+- hover states לכפתורים, טבלאות וכרטיסים כאשר הפלטפורמה מאפשרת.
+- expandable section עבור raw financial history.
+- quick picks במסך הבית.
+- שמירת תוצאות סריקה וניתוח כך שהמשתמש לא מאבד הקשר במעבר בין מסכים.
+- CTA ראשי ברור בכל מסך: `Analyze`, `Start Scan`, `Export CSV`.
+
+13. טיפול בנתונים בעייתיים
+יש להגדיר מראש מדיניות עבור:
+- שנים חסרות בדוחות.
+- ערכים שליליים ב-EPS או FCF.
+- חוסר עקביות בין מקורות.
+- מטבעות שונים.
+- מניות פיננסיות/בנקים שבהן ROIC פחות מתאים.
+- היעדר נתוני `gross_margin`, `ROIC`, `ROE`, או `current_ratio`.
+- חברות עם הון עצמי שלילי (למשל Starbucks, McDonald's).
+- חברות ציקליות (אנרגיה, חומרי גלם, תעופה) שבהן CAGR פחות אמין.
+
+מדיניות לחברות פיננסיות / בנקים:
+- ROIC אינו מתאים לבנקים וחברות ביטוח (מבנה הון המושקע הוא רגולטורי).
+- להשתמש ב-`ROE` כאינדיקטור מרכזי במקום ROIC.
+- לסמן `sector_financial_flag` ולהציג למשתמש אזהרה: "לחברות פיננסיות, חלק מהמדדים פחות רלוונטיים".
+- לא להכשיל אוטומטית, אלא להציג בשקיפות מלאה מה הוערך ומה לא.
+
+מדיניות לחברות עם הון עצמי שלילי:
+- חברות כמו Starbucks, McDonald's, Philip Morris מעידות על הון עצמי שלילי בגלל buybacks מסיביים.
+- במקרה זה ROIC, ROE, P/B, ו-Current Ratio נשברים או חסרי משמעות.
+- מדיניות: לסמן `negative_equity_flag`, לדלג על מדדי רווחיות תלויי Equity, ולהציג אזהרה ברורה.
+- אפשר להסתמך על `FCF Yield` או `Earnings Yield` כמדדי רווחיות חלופיים.
+
+מדיניות לחברות ציקליות:
+- חברות בסקטורים ציקליים (אנרגיה, חומרי גלם, תעופה, בנייה, רכב) סובלות מתנודתיות מחזורית.
+- CAGR של נקודת קצה מול נקודת תחילה חסר ערך עבורן.
+- מדיניות: לזהות סקטור ציקלי ולסמן `cyclical_sector_flag`.
+- להציג למשתמש אזהרה: "סקטור ציקלי – המדדים עשויים להיות מושפעים ממחזוריות התעשייה".
+- לא להכשיל אוטומטית, אלא לתת context למשתמש.
+
+היקף גיאוגרפי – שוק ישראלי:
+- ה-MVP ממוקד במניות הנסחרות בבורסות האמריקאית (NYSE, NASDAQ).
+- תמיכה בבורסה בתל אביב אינה בהיקף ה-MVP, כי פורמט הדוחות שונה, הנתונים זמינים בצורה חלקית, והמטבע ב-₪.
+- הנושא רשום ב-backlog לגרסאות המשך.
+- אם משתמש מזין טיקר ישראלי, יש להחזיר הודעה ברורה: "שוק ישראלי עדיין לא נתמך".
+
+מדיניות סקטורים מיוחדים:
+- `sector_financial_flag`: בנקים וביטוח – `ROIC` פחות רלוונטי; `ROE` ו-metrics ייעודיים עדיפים.
+- `sector_reit_flag`: REITs – `EPS` ו-`ROIC` פחות מייצגים; בעתיד יש להעדיף `FFO/AFFO`.
+- `sector_utility_flag`: Utilities / Infrastructure – רווחיות מושפעת מרגולציה; אין להשליך ישירות מ-ROIC רגיל.
+- `sector_insurance_flag`: חברות ביטוח – בעתיד לשקול `combined ratio` ו-book value growth כ-metrics משלימים.
+- כשסקטור כזה מזוהה, להציג `Methodology Limitations` במקום pass/fail אגרסיבי על metric בודד.
+
+מדיניות מוצעת:
+- להציג אזהרה ברורה כשאיכות הנתונים נמוכה.
+- לא להחזיר Pass אוטומטי על בסיס מידע חלקי.
+- לנהל audit flags לכל חישוב.
+- להחזיק `data_source` ו-`source_confidence` בכל תוצאה כדי לדעת מאיזה ספק הגיע כל נתון.
+- אם `yfinance` מחזיר פחות מדי שנות היסטוריה, לנסות fallback לספק משני אם הוגדר.
+- בסריקה סדרתית יש להוסיף `rate limiting` יזום ו-delay רנדומלי בין בקשות כדי להפחית חסימות API.
+- אם מטבע המחיר שונה ממטבע הדוחות, יש לבצע normalization מפורש או לעצור עם שגיאת `currency_mismatch` ברורה.
+- אין לערבב `TTM` עם נתוני `Annual` בחישובי Growth Pillars, CAGR ו-valuation היסטורי.
+- אם `ROIC` לא זמין יש לחשב אותו; אם לא ניתן לחשב באופן אמין, להשתמש ב-`ROE` כאינדיקטור משני ולסמן את המגבלה.
+- אם `gross_margin` או `current_ratio` חסרים, לא להכשיל אוטומטית את המניה אלא לסמן `partial moat/liquidity visibility`.
+- נתונים היסטוריים שנתיים שנשמרו ב-SQLite ייחשבו תקפים למשך חלון זמן מוגדר בקונפיגורציה, כדי לצמצם קריאות חוזרות.
+
+מדיניות Graceful Degradation / Error Budget:
+בעת outage של provider, המערכת פועלת לפי סדר הבא (מתועדף כ-flag ב-`AnalysisResult.data_quality`):
+1. **FMP לא זמין** (timeout או HTTP 5xx לאחר `MAX_RETRIES`): עבור אוטומטית ל-`YFinanceProvider`. מסמן `degraded_mode=True` בתוצאה ולחשוף בניית נתונים ב-Sentry.
+2. **גם FMP וגם yfinance לא זמינים**: להחזיר תוצאה מ-cache (אם קיימת) עם `stale_data=True` ו-timestamp. להציג למשתמש banner: "מציגים נתונים פג — שרת הנתונים אינו זמין כרגע".
+3. **גם cache לא קיים**: להחזיר `service_unavailable` יחד עם הסבר מפורש.
+- כל שלב מתועד ֵ-- המעבר בין שלבים דורש עדכון פרטני provider ב-`DataConfig` בלבד.
+- Error budget per sprint: לא יותר מ-5% מהקריאות מספרינט 3 ואילך יכולות להסתיים ב-`service_unavailable`. נמדד ב-Sentry.
+
+14. ספרינטים מומלצים
+
+הבחנה MVP-Core לעומת MVP-Full:
+כדי למנוע over-engineering, ה-MVP מחולק לשני שלבים פנימיים:
+- **MVP-Core (ספרינטים 0–7)**: כל ה-tasks פרט מ-D3.3, F10, F11. ספרינטים 0–7 מספקים מוצר מודגש ל-end-to-end. יעד: ילדים שניים עד 4 שבועות. זה השלב שאר אפשר להראות לאחרים.
+- **MVP-Full (ספרינט 8 + tasks מסומנים)**: מוסיפים D3.3 (Reverse DCF), F10 (Checklist Mode), F11 (AI Summary Card) לאחר ש-MVP-Core יציב ונודע. יעד: שבועיים 5–8 נוספות. הפרודה הזו אינה משנה את ה-PRD — הכל נשאר, רק סדר העדיפות מתחדד.
+
+Sprint 0 – אפיון והקמה
+מטרות:
+- פתיחת פרויקט.
+- הגדרת dependencies.
+- בחירת מבנה תיקיות.
+- קובצי config, logging ו-testing.
+- הכנת `fixtures` סטטיים לבדיקות כדי לא להיות תלויים ברשת.
+- הכנת תשתית cache מקומית ב-SQLite.
+- פתיחת חשבון `FMP` ואימות זמינות נתונים עבור לפחות 10 טיקרים רפרנס.
+- קבלת החלטת יסוד: `FMP` כספק ראשי, `yfinance` כ-fallback בלבד.
+- כתיבת ADR: `Streamlit prototype / React + FastAPI production target`.
+- בניית skeleton אסינכרוני לשכבות provider/service כבר בשלב היסוד.
+- התחלת short-list של 3 שמות חלופיים למותג, לפני דמו פומבי.
+- **הקמת CI/CD בסיסי** – GitHub Actions pipeline שמריץ pytest על כל push/PR.
+- **הגדרת linter** (flake8 / ruff) ו-formatter (black) כחלק מ-CI.
+
+Deliverables:
+- שלד פרויקט רץ.
+- requirements.txt
+- README ראשוני כולל **Quick Start for Developers** (10 שורות: clone → install → copy .env → run → open browser → type AAPL → see result).
+- תיקיית `tests/fixtures` עם קבצי JSON/CSV לדוגמא.
+- תשתית בסיסית ל-SQLite עבור נתונים היסטוריים.
+- `src/ui/strings.py` ריק (קובץ מרכזי לכל הרצף הנראה למשתמש).
+- מסמך ADR ראשון עבור גבול ה-MVP והכיוון הארכיטקטוני שאחרי ה-MVP.
+- רשימת 10 טיקרי reference לבדיקות איכות נתונים (ראו הגדרה מלאה ב-Task A8).
+- `.github/workflows/ci.yml` – pipeline בסיסי (lint + test).
+- `Makefile` או `pyproject.toml` scripts עבור: `make test`, `make lint`, `make format`.
+
+Definition of Done:
+- האפליקציה עולה מקומית.
+- סביבת פיתוח יציבה.
+- יש אימות ראשוני שה-provider הראשי מחזיר כיסוי נתונים סביר לטיקרים נבחרים.
+- CI pipeline ירוק על branch ראשי.
+
+Sprint 1 – Data Fetching
+מטרות:
+- חיבור ל-`FMP` כספק ראשי מהיום הראשון.
+- מימוש `yfinance` כ-fallback לפיתוח, smoke tests וחילוץ חירום בלבד.
+- משיכת financial statements ו-price data.
+- בניית שכבת normalizer.
+- בניית שכבת provider abstraction כדי לא להיות תלויים ישירות ב-`yfinance`.
+- מימוש provider/service בצורה אסינכרונית כדי להימנע מחסימת screener בהמשך.
+- הוספת retry, timeout, ו-delay רנדומלי בין קריאות bulk.
+- בדיקת התאמת מטבע בין market price ל-financial statements.
+- הבטחה שהנתונים לחישובי 10 שנים מבוססים על `Annual` בלבד.
+- משיכת נתונים נוספים אם זמינים: `gross_margin`, `cash`, `net_income`, `operating_income`, `pretax_income`, `tax_expense`, `current_assets`, `current_liabilities`, `shares_outstanding`, `historical_pe_ratio`, `market_cap`, `book_value_per_share`, `dividend_yield`, `payout_ratio`, `analyst_growth_estimate`, `insider_ownership`, `sector`.
+- משיכת benchmark בסיסי (`S&P 500`, למשל `SPY`) לצורך `benchmark_5y_cagr`.
+- בדיקה לפני fetch אם קיימים נתונים תקפים ב-SQLite cache.
+- סימון ברור בכל מקום ש-`yfinance` הוא **development-grade** ולא מקור אמין מספיק להשקה מסחרית עבור 10 שנות fundamentals.
+- הגדרת TTL נפרד ל-`current_price` כדי לשמור על price freshness.
+
+Deliverables:
+- פונקציה שמקבלת ticker ומחזירה נתונים שנתיים נקיים.
+- ממשק provider אחיד עם מימוש ראשון ל-`FMPProvider`.
+- `YFinanceProvider` כ-fallback ממומש ומסומן כ-development-only.
+- benchmark fetch בסיסי ל-`S&P 500` / `SPY`.
+- תמיכה במקור נתונים מדומה עבור בדיקות.
+- normalizer שמסמן `currency_mismatch` ומונע ערבוב `TTM` עם `Annual`.
+- בסיס נתונים מספיק לחישוב `ROIC`, `ROE`, `Gross Margin`, `Current Ratio`, `NOPAT`, `Graham Number`, `P/E`, ו-`P/B` כאשר ניתן.
+- שכבת persistence בסיסית ששומרת ומטמנת נתונים היסטוריים.
+
+Definition of Done:
+- עבור לפחות 10 טיקרים ידועים מתקבלים נתונים תקינים מה-provider הראשי.
+- במקרה של חוסר נתונים, המערכת מחזירה סטטוס ברור ולא קורסת.
+
+Sprint 2 – Metrics Engine
+מטרות:
+- חישוב Growth Pillars (ארבעת עמודי הצמיחה).
+- חישוב ROIC.
+- חישוב ROE כאינדיקטור משני.
+- חישוב Debt/FCF.
+- דירוג איכות נתונים.
+- הגדרת מדיניות קשיחה לערכי בסיס שליליים או אפסיים בחישובי CAGR.
+- הוספת בדיקת דילול מניות והשפעתה על ציון איכות העסק.
+- הוספת `earnings_stability_score`.
+- הוספת `gross_margin_trend` כ-proxy ל-Moat.
+- הוספת `current_ratio_flag`.
+- הוספת בדיקת NCAV (Net Current Asset Value).
+- הוספת בדיקת שווי שוק מינימלי (`small_cap_flag`).
+- הוספת חישוב Owner Earnings.
+- הרחבת `sector flags` ל-REITs / Insurance / Utilities.
+- הוספת `Methodology Mismatch` flag לחברות צעירות מדי או לסקטורים שבהם metrics קלאסיים נשברים.
+
+Deliverables:
+- מודול metrics עצמאי עם בדיקות.
+- טיפול מפורש ב-`N/A`, `Fail`, ו-`Insufficient Data`.
+- `business_quality_score` נפרד מ-`valuation_score`.
+- `moat_proxy_score` ו-`earnings_stability_score` כחלק מפלט האיכות.
+
+Definition of Done:
+- תוצאות עקביות עבור מקרי בדיקה ידניים.
+- אין קריסות בחישובים כאשר EPS/FCF היסטוריים שליליים.
+
+Vertical Slice – שלד UI מוקדם:
+ללא המתנה עד Sprint 5 לבניית UI, מומלץ לבנות **שלד UI מינימלי** כבר בסוף Sprint 2:
+- מסך Streamlit בסיסי שמקבל ticker ומציג raw metrics בטבלה.
+- לא UI מלוטש – רק וידוא ויזואלי שה-backend מחזיר משהו שהמשתמש יכול לראות.
+- היעד הוא vertical slice אמיתי: המשתמש מזין ticker, רואה מספרים, וניתן לאמת ידנית שהחישוב נראה סביר.
+- מונע הפתעות מאוחרות בחיבור בין backend ל-UI.
+
+Sprint 3 – Valuation Engine
+מטרות:
+- בניית מנגנון Fair Value (שווי הוגן).
+- Margin of Safety.
+- חישוב Payback Time.
+- חישוב Graham Number.
+- חישוב P/E ו-P/B נוכחיים.
+- סיכום טקסטואלי של valuation.
+- הגדרת `MARR = 15%` ופורמולת `Future P/E` קשיחה ל-MVP.
+- הוספת `MAX_PE_CAP` שמרני כדי למנוע valuation מנופח.
+- שימוש ב-`Historical Median P/E` כברירת מחדל במקום ממוצע.
+- הפעלת **Windage factor** על g (g_final = g * 0.75).
+- מימוש **Quality Gate** – אין Fair Value לעסק שלא עבר סף איכות.
+- הכנה לקונפיגורציית `dynamic windage` עתידית.
+- הכנה ל-`MARR` מבוסס `risk_free_rate` בגרסה עתידית.
+
+Deliverables:
+- מודול valuation עם פרמטרים שמרניים.
+- מנגנון fallback כאשר נתוני `P/E` היסטוריים חסרים או לא אמינים.
+- disclosure ברור של הנחות valuation בפלט.
+- Payback Time לכל מניה שחושב לה Fair Value.
+- Graham Number, P/E ו-P/B נוכחיים.
+- Owner Earnings כמדד השוואה.
+
+Definition of Done:
+- ניתן לחשב שווי פנימי למניה בודדת בצורה יציבה.
+
+Sprint 4 – Scoring + Explainability
+מטרות:
+- בניית ציונים נפרדים לאיכות העסק ולתמחור.
+- הגדרת Pass / Watch / Fail.
+- יצירת explanation_text אוטומטי.
+- שילוב `Moat proxies`, `earnings stability`, ו-`liquidity flags` בתוך איכות העסק.
+- **יצירת Golden File Baseline**: לריץ `AnalysisResult` מלא על AAPL, MSFT, JNJ, JPM, SBUX. לשמור את התוצאות כ-JSON ב-`tests/golden/`. CI בודק שהתוצאה לא משתנה (regression guard). זה יושלם כ-Task H4 (ראו שלב H).
+
+Deliverables:
+- אובייקט תוצאה אחיד לכל מניה.
+- הפרדה בין `Business Quality Score` לבין `Valuation Score` והסבר לכל אחד.
+- explanation שמבהיר מה הושפע מאיכות, מה הושפע מתמחור, ומה הושפע ממגבלות נתונים.
+
+Definition of Done:
+- כל ניתוח מחזיר גם מספרים וגם הסבר קריא.
+- golden files של 5 טיקרים נשמרו ועוברים ב-CI.
+
+Sprint 5 – Streamlit Base Dashboard
+מטרות:
+- מסך חיפוש.
+- כרטיסי KPI.
+- גרפים.
+- tooltips.
+- הצגת progress / status בזמן סריקה או חישוב ארוך.
+- ניהול מצב עם `st.session_state`.
+- תרגום ה-design language של [bestinvest-ui-mockup.jsx](bestinvest-ui-mockup.jsx) ל-Streamlit.
+- **הצגת g_selected ו-g_final** (לפני ואחרי Windage) לשקיפות.
+- **benchmark context** בסיסי מול S&P 500.
+- אבטיפוס ראשון ל-**AI Summary Card** שמקבל `AnalysisResult` ומחזיר הסבר plain-language.
+- אבטיפוס ראשון ל-**Reverse DCF panel** או לפחות hook חישובי שמכין את הקרקע למסך valuation מתקדם.
+- בדיקות רספונסיביות בסיסיות ברוחב narrow/mobile browser.
+
+Deliverables:
+- UI עובד למניה בודדת.
+- חוויית טעינה ברורה שאינה נראית כמו תקיעה.
+- תוצאות screener ו-selection נשמרות בין אינטראקציות.
+- dark theme עקבי עם hierarchy ויזואלי תואם למוקאפ.
+- כל הקריאות מ-UI עוברות דרך service layer (`analysis_service.py`).
+- כרטיס AI summary עובד מאחורי feature flag/opt-in, ללא תלות במודל חיזוי השקעות.
+- hook/placeholder ל-`Reverse DCF` קיים בארכיטקטורה גם אם ה-UI הראשוני עדיין מינימלי.
+
+Definition of Done:
+- משתמש יכול לנתח מניה מקצה לקצה מתוך הדפדפן.
+
+Sprint 6 – Guided UX Layer
+מטרות:
+- **Circle of Competence checkbox**, שדה חובה "איך החברה עושה כסף", ו-**5 Moat Types** multi-select.
+- **Three Circles Gate** checklist בראש מסך Valuation.
+- **Checklist Mode** לימודי כאופציה במסך מניה בודדת.
+- **Hold/Sell guidance** כרטיס חינוכי לעסקים שעברו Pass.
+- **Graham Strict Mode** toggle (Defensive Investor mode).
+
+Deliverables:
+- שכבת חיכוך חינוכית מעל ה-UI הבסיסי.
+- Flow מודרך שעוצר קפיצה ישירה ל-valuation.
+
+Definition of Done:
+- ה-UI לא רק מציג נתונים, אלא גם מכוון את המשתמש לחשיבה מסודרת לפני מסקנה.
+
+Sprint 7 – Screener
+מטרות:
+- ריצה על רשימת טיקרים.
+- טבלת תוצאות.
+- error handling ו-timeouts.
+- הצגת התקדמות למשתמש והגנה מפני חסימות API.
+
+Deliverables:
+- מסך סינון עם export ל-CSV.
+- תמיכה ב-delay רנדומלי, retry, progress bar, וסטטוס חי.
+
+Definition of Done:
+- ריצה על לפחות 20–50 מניות בלי קריסה.
+
+Sprint 8 – Hardening
+מטרות:
+- שיפור ביצועים.
+- cache.
+- בדיקות UI בסיסיות.
+- polishing.
+- חיבור `Sentry` ל-error tracking.
+- הוספת dashboard בסיסי ל-data quality / `source_confidence`.
+- כתיבת מסמך migration plan ל-`React + FastAPI`.
+- **מדידת ביצועים**: benchmark script שרץ ניתוח על 10 טיקרים ומדווח avg + P95 לקונסול (Task H5). בלי מדידה, ה-KPIs בסעיף 20 הם רק מאוחלות.
+
+Deliverables:
+- MVP מוכן לדמו.
+- מסמך migration plan עם חלוקת אחריות בין frontend/backend ו-endpoints עתידיים.
+- observability בסיסי פעיל בסביבת demo/beta.
+- דוח ביצועים: avg + P95 לניתוח מניה בודדת לפני ואחרי cache, על בסיס 10 טיקרים.
+
+Definition of Done:
+- האפליקציה יציבה, ברורה ומהירה מספיק לשימוש.
+- KPIs סעיף 20 נמדדים והתוצאות מתועדקת ב-README.
+
+Sprint 9A – Valuation Depth + Peer Comparison
+מטרות:
+- **Two-Stage DCF** – שלב צמיחה מואץ + terminal value. (הערה: Reverse DCF כבר הוגדר כ-Task D3.3 בתוך ה-MVP — אין כפילות.)
+- **Peer Comparison** ל-2–4 מניות – טעינה מקבילה מ-FMP, השוואת KPIs מרכזיים בטבלה.
+- **Earnings Calendar** – שליפה מ-FMP `/v3/earning_calendar` endpoint, הצגת תאריך earnings הבא לצד כרטיס המניה.
+
+Deliverables:
+- Two-Stage DCF מחושב עם Windage ו-MOS, מוסבר למשתמש.
+- compare mode ראשוני – טבלת KPIs ל-2–4 טיקרים זה מול זה.
+- Earnings date נטען מ-FMP ומוצג ב-UI.
+
+Definition of Done:
+- Two-Stage DCF פועל ועובר בדיקות יחידה.
+- Peer compare מציג לפחות 4 KPIs מרכזיים.
+- Earnings date מוצג ו-refresh אוטומטי אם התאריך עבר.
+
+Sprint 9B – Alerts, Content Engine & Community Groundwork
+מטרות:
+- **Price Alerts בסיסיים** – התראה כשמחיר מניה חוצה MOS threshold (email skeleton או `st.warning`).
+- **Content Engine MVP** – ריצה שבועית אוטומטית על universe: מריץ screener, לוקח טרמינל 10–15 המניות עם הציון הגבוה ביותר, מייצר `top_stocks_YYYY_WW.md` + JSON. תשתית ל-SEO ו-email list.
+- **Social/Community Groundwork** – הגדרת data model בלבד: `Watchlist(owner_id, name, tickers[])`, `PublicNote(ticker, author_id, body, upvotes)`. אין UI עדיין — רק schema ב-`src/models/community.py` להכנת ה-DB.
+
+Deliverables:
+- alert triggers עובדים (event-driven או scheduled poll).
+- `src/content/content_engine.py` מייצר weekly output קריא.
+- `src/models/community.py` עם schema מוגדר ומוכן ל-migration.
+
+Definition of Done:
+- alert מופעל כש-MOS חוצה threshold ב-test מבודד.
+- content_engine מייצר output ל-10 מניות בריצה אחת.
+- community schema עובר validations בסיסיים.
+
+Sprint 10 – Scale Path / Platform Migration
+מטרות:
+- תכנון מפורט של מעבר ל-`React/Next.js + FastAPI`.
+- **Accessibility (a11y)**: כל React component עומד ב-WCAG 2.1 AA. color contrast של traffic-light badges נבדק בכלי אוטומטי. כל גרף צריך `aria-label` / `role`. נגישות היא חובה חוקית בישראל (חוק שוויון זכויות לאנשים עם מוגבלות). אין לשלוח React components ל-production ללא a11y audit.
+- **Mobile-First Design System** – לפני כתיבת שורת React אחת: להגדיר breakpoints, typography scale, component grid, touch targets (min 44px), ו-spacing tokens. Desktop layout נגזר מ-mobile, לא להיפך. תוצר: design tokens כ-CSS variables או Figma file.
+- **Portfolio Tracking MVP** – data model: `UserHolding(ticker, shares, cost_basis, purchase_date)`. מחשב: Weighted MOS ברמת portfolio, sector concentration, unrealized gain/loss. Input ידני בשלב זה — אין broker sync.
+- **REST API בסיסי** – FastAPI endpoints ל-`GET /analyze/{ticker}`, `POST /screen`, `GET /portfolio/summary`. בסיס ל-Advisor tier ול-external integrations. REST API עובר מ-Sprint 9 לכאן כי הוא מותנה ב-FastAPI migration.
+- **Rate Limiter ברמת IP/session** – עם המעבר ל-FastAPI, ה-counter session-based של Streamlit כבר לא מספיק. להטמיע `slowapi` (מבוסס Redis) או middleware מובנה שמגביל Free tier ל-3–5 קריאות/יום לפי IP + fingerprint. Pro/Advisor ללא הגבלה מעשית. זה מונע abuse (tab חדש / ניקוי cookies) שאינו נפתר ב-Streamlit.
+- **Backtesting groundwork (high priority)** – backtesting הוא trust builder מרכזי: "מניות שקיבלו Full Criteria Pass ב-2020 החזירו X% עד 2025 לעומת S&P 500." להתחיל עם script פשוט שמריץ את ה-engine על fixtures היסטוריים ומייצר performance summary. זה שיווק מובנה שמבוסס על נתונים אמיתיים.
+- groundwork ל-PWA manifest.
+
+Deliverables:
+- ADR/plan מפורט למעבר פלטפורמה עם חלוקת endpoints.
+- מסמך mobile-first design system (CSS variables / Figma tokens).
+- `UserHolding` schema + portfolio metrics מחושבים ועוברים בדיקות.
+- FastAPI skeleton עם לפחות 3 endpoints עובדים.
+
+Definition of Done:
+- יש מסלול ברור מה-MVP ל-product-grade platform.
+- Design system מוגדר mobile-first לפני כל React component.
+- Portfolio tracking מחשב weighted MOS נכון על 5+ אחזקות.
+- FastAPI `/analyze` מחזיר את אותן התוצאות כמו Streamlit service layer.
+
+15. בדיקות נדרשות
+בדיקות יחידה:
+- CAGR רגיל.
+- CAGR עם ערכים שליליים/אפס.
+- CAGR עם `base_year_normalized` במקרה של shock חד-פעמי.
+- Debt/FCF עם FCF אפסי.
+- valuation עם נתונים חלקיים.
+- trend של `shares_outstanding` והשפעת דילול על ניקוד.
+- חישוב `Future P/E` לפי כלל `min(historical median, 2*g, MAX_PE_CAP)`.
+- `earnings_stability_score` על רצפי EPS תנודתיים.
+- `gross_margin_trend` ו-`moat_proxy_score`.
+- `current_ratio_flag`.
+- חישוב `ROIC` וחישוב fallback ל-`ROE`.
+- `buyback_bonus` כאשר `shares_outstanding` יורד בעקביות.
+- חישוב NOPAT עם Effective Tax Rate ו-fallback ל-statutory.
+- Invested Capital שלילי ו-negative equity.
+- Payback Time עם נתונים תקינים ועם `g` שלילי.
+- Graham Number עם EPS שלילי ו-Book Value שלילי.
+- P/E ו-P/B נוכחיים וכלל Graham.
+- בחירת `g` לפי כלל ה-minimum (Equity CAGR, EPS CAGR, Revenue CAGR, Analyst Estimate).
+- התנהגות עם `cyclical_sector_flag` ו-`sector_financial_flag`.
+- התנהגות עם `source_confidence` נמוך: `Insufficient Data` במקום `Fail` כשחוסר הנתונים מגיע מהספק.
+
+בדיקות אינטגרציה:
+- בדיקות מול `fixtures` סטטיים של AAPL, MSFT, GOOGL.
+- מעבר end-to-end ממקור נתונים עד UI.
+
+מדיניות בדיקות חשובה:
+- בדיקות מתמטיות ולוגיות חייבות לרוץ על נתונים סטטיים מתוך `tests/fixtures`.
+- בדיקות מול API חי יוגדרו כ-`smoke tests` או בדיקות ידניות, ולא כחלק מחבילת הבדיקות הדטרמיניסטית.
+- אם נוח יותר בתהליך הפיתוח, ניתן להשתמש ב-`vcrpy` כדי להקליט קריאות API אמיתיות ולהפוך אותן לבדיקה דטרמיניסטית.
+
+בדיקות שימושיות:
+- האם משתמש מתחיל מבין את המסך בלי הסבר חיצוני.
+- האם ברור למה מניה קיבלה Fail.
+- האם המשתמש נעצר לחשוב לפני valuation באמצעות השדה "איך החברה עושה כסף".
+
+16. סיכונים עיקריים והפחתתם
+סיכון: נתונים חסרים או לא עקביים.
+פתרון: שכבת normalization + flags + fallback.
+
+סיכון: yfinance מוגבל או משתנה.
+פתרון: abstraction לשכבת provider, logging ברמת מקור נתונים, ואפשרות fallback ל-FMP או ספק אחר בעתיד.
+
+סיכון: נתוני fundamentals של `yfinance` חלקיים/שבורים לאורך 10 שנים, במיוחד ב-`FCF`, `Equity`, ו-`Cash Flow`.
+פתרון: לא להסתמך על Yahoo כמקור מסחרי; לשמור `source_confidence`, להחזיר `Insufficient Data` במקום `Fail` כשחוסר הנתונים הוא של הספק, ולתעד מעבר מוקדם ל-provider בתשלום לפני beta ציבורית.
+
+סיכון: חסימות API או `HTTP 429` בזמן Screener.
+פתרון: delay רנדומלי, retry מדורג, cache, והגבלת קצב קריאות.
+
+סיכון: ריצה חוזרת של Screener בכל אינטראקציה ב-Streamlit.
+פתרון: שימוש ב-`st.session_state` לשמירת תוצאות, בחירות משתמש וסטטוס ריצה.
+
+סיכון: משתמש רואה `Full Criteria Pass` ב-screener ופועל בלי להבין את העסק.
+פתרון: להציג בצורה בולטת שה-Screener הוא שלב סינון ראשוני בלבד; במסך מניה בודדת לדרוש `business_model_note` ולחבר את Three Circles Gate לפני הצגת valuation.
+
+סיכון: משתמש מפרש score אחד כ"המלצה לקנייה" למרות שהחברה איכותית אך יקרה.
+פתרון: הפרדת `Business Quality Score` מ-`Valuation Score` והצגת מסר מפורש לכל אחד.
+
+סיכון: נוסחאות valuation יוצרות תוצאות אגרסיביות מדי.
+פתרון: פרמטרים שמרניים ו-config חיצוני.
+
+סיכון: `Historical Average P/E` גבוה מדי ומנפח את ה-valuation.
+פתרון: להוסיף `MAX_PE_CAP` קשיח ולחשוף אותו בקונפיגורציה.
+
+סיכון: CAGR חיובי מסתיר עסק עם רווחים תנודתיים מאוד.
+פתרון: `earnings_stability_score` חובה כחלק מניתוח איכות העסק.
+
+סיכון: משתמשים מפרשים את האפליקציה כהמלצת השקעה.
+פתרון: disclaimer רגולטורי לפי חוק הסדרת העיסוק בייעוץ השקעות בכל מסך.
+
+סיכון: חברות עם הון עצמי שלילי שוברות את רוב המדדים.
+פתרון: `negative_equity_flag` + דילוג על מדדי רווחיות תלויי Equity + אזהרה ברורה למשתמש.
+
+סיכון: סקטור ציקלי מייצר CAGR מטעה.
+פתרון: `cyclical_sector_flag` + אזהרה למשתמש שהמדדים עשויים להיות מושפעים ממחזור.
+
+17. ביצועים וסקייל
+ב-MVP:
+- cache לנתוני טיקר.
+- batch processing בסיסי.
+- provider/service layer אסינכרוני עם concurrency limit מבוקר.
+- הגבלת universe ראשונית ל-20–100 מניות.
+- סריקה מדורגת עם progress indicator כדי לשמור על UX ברור ב-Streamlit.
+
+בהמשך:
+- שמירת cache בדיסק/DB.
+- jobs אסינכרוניים / queue למשימות screener כבדות.
+- FastAPI endpoints לשימוש חיצוני/פנימי.
+- frontend נפרד (React/Next.js) ו-path למובייל/PWA.
+- הרחבה ל-universe גדול יותר.
+
+18. אבטחה וציות
+- לא לשמור מפתחות API בקוד.
+- שימוש ב-.env.
+- disclaimer רגולטורי בכל מסך:
+  "המידע המוצג באפליקציה זו מיועד לצורכי לימוד ומחקר בלבד.
+  אינו מהווה ייעוץ השקעות, שיווק השקעות, או המלצה לביצוע עסקה כהגדרתם בחוק הסדרת העיסוק בייעוץ השקעות, תשע"ו-1995.
+  כל החלטת השקעה היא על אחריות המשתמש בלבד."
+- ה-disclaimer חייב להיות בולט ונראה לעין, לא מוסתר ב-footer קטן.
+
+מדיניות שמירת נתונים / Data Retention:
+- analytics events (user interactions, screener runs): נמחקים אוטומטית אחרי 90 יום.
+- AI summary cost log: נמחק אחרי 180 יום.
+- SQLite historical cache (fundamentals): TTL לפי `HISTORICAL_CACHE_TTL_DAYS` ב-`DataConfig`.
+- כשיושפיעו user holdings / watchlists (ספרינט 10+): נתוני משתמש נמחקים within 24h לאחר בקשת מחיקה מפורשת.
+- אין למכור או לשתף נתונים עם צד שלישי כלשהו.
+- ליישם `DELETE FROM analytics_events WHERE ts < now() - interval '90 days'` כ-scheduled job (אפשר ב-cron או SQLite trigger).
+
+19. פריסה
+שלב ראשון:
+- הרצה מקומית.
+
+שלב שני:
+- Streamlit Community Cloud או Render.
+
+שלב שלישי:
+- Docker + CI/CD + סביבת staging.
+
+pipeline פריסה מומלץ:
+- **CI (מ-Sprint 0):** GitHub Actions – lint (ruff/flake8), format check (black), pytest.
+- **CD (מ-Sprint 5+):** auto-deploy ל-Streamlit Cloud / Render על merge ל-main.
+- **Staging:** branch `develop` מפורסם לסביבת staging נפרדת לבדיקות.
+- **Docker:** `Dockerfile` פשוט שמריץ `streamlit run app.py` – מוכן מ-Sprint 0 כ-optional.
+
+20. KPI להצלחת MVP
+- זמן ניתוח מניה בודדת קטן מ-10 שניות בממוצע ללא cache; קטן מ-3 שניות עם cache חם.
+- סריקת 20 מניות בפחות מ-3 דקות.
+- לפחות 90% הצלחה בניתוח מניות עם נתונים זמינים.
+- משתמש חדש מבין תוך דקה מה המשמעות של התוצאה.
+- `current_price` מעודכן בטווח של עד 15 דקות בשעות מסחר.
+- לפחות 10 טיקרי reference עוברים ולידציית נתונים ידנית מול המקור הראשי לפני דמו פומבי.
+
+21. Backlog לגרסאות המשך
+- Watchlist אישי.
+- שמירת היסטוריית ניתוחים.
+- השוואת כמה מניות זו מול זו.
+- תמיכה ב-ETF.
+- דוחות PDF.
+- התראות מחיר מול MOS.
+- חיבור לספקי דאטה בתשלום.
+- backtesting לאסטרטגיית הסינון.
+- **AI Summary** *(Task F11 — ור ספרינט 5, רק Pro tier)* – סיכום plain-language לכל מניה על בסיס `AnalysisResult`. ניתן לראות את ההגדרה המלאה ב-Task F11.
+- **Trend Anomaly Detection** – זיהוי חריגות ב-trends פיננסיים.
+- **Smart Screener Suggestions** – הצעות סינון לפי היסטוריית שימוש.
+- **Reverse DCF** – איזה שיעור צמיחה מגולם כבר במחיר השוק.
+- **Two-Stage DCF** – שלב צמיחה + terminal value.
+- **Dividend Discount Model (DDM)** – לחברות מחלקות דיבידנד.
+- **EPV (Earnings Power Value)** – מודל valuation נוסף.
+- **Portfolio Tracking** – אחזקות, מחיר עלות, MOS משוקלל, ניתוח סקטורים.
+- **Earnings Calendar / Event Tracking** – earnings date, ex-dividend, reminders.
+- **REST API** – גישה פרוגרמטית ל-analysis engine.
+- **Shared Watchlists / Trending Tickers / Public Notes** *(post-MVP, Priority: High — מנוע צמיחה אורגני)* – users share watchlists, trending tickers מחושב לפי frequency of searches, public notes על מניות מגדילים engagement ו-SEO long-tail. זה viral loop בלי תקציב שיווק: משתמש שולח לחבר watchlist → חבר נרשם. data model מתחיל בספרינט 9B, UI ב-post-Sprint 10.
+- **Mobile / PWA** *(post-MVP, Priority: High)* – חוויית mobile-first אחרי מעבר ל-React. PWA manifest + service worker + offline cache ל-watchlist. Design System מוגדר mobile-first ב-Sprint 10 לפני כל React component.
+- **Content Engine** *(post-MVP, Priority: High — SEO ו-email growth בעלות 0)* – ריצה scheduled שבועית על ה-universe, שאיבת `AnalysisResult` ל-10–15 המניות עם הציון הגבוה ביותר, רינדור ל-Markdown → HTML → RSS. תדירות: שבועי. יעד פצלים: blog, email list, Twitter/LinkedIn posts. עלות תפעול: 0 (חישוב מ-engine קיים). תשתית בספרינט 9B. schema: `ContentItem(week, ticker, score, summary_text, generated_at)`.
+- **Sensitivity Analysis** – טבלת רגישות 2D של `g × MARR → Fair Value`. כלי לימודי עוצמתי שמראה למשתמש איך הנחות משפיעות על השווי.
+- **השוואה ל-benchmark** – הצגת צמיחת S&P 500 לאותה תקופה כ-context למדדי החברה.
+- **Piotroski F-Score** – scoring פשוט של 9 נקודות בינאריות, משלים את הניתוח הקיים.
+- **תמיכה בבורסה תל אביב** – התאמה לפורמט דוחות ישראלי, מטבע ₪, וזמינות נתונים.
+- **MARR כ-slider אינטראקטיבי** – לאפשר למשתמש לשנות MARR ולראות השפעה על Fair Value בזמן אמת.
+- **Historical Backtest Preview** – אם המשתמש היה קונה ב-`MOS` לפני 5 שנים, מה הייתה תשואה היפותטית עד היום.
+- **Dynamic Windage Mode** – מעבר מ-`WINDAGE_FACTOR` קשיח לטווח `0.65–0.85` לפי איכות העסק.
+- **Risk-free aware MARR** – חישוב `MARR` על בסיס תשואת אג"ח + premium.
+- **Design System Migration** – מעבר עתידי מ-Streamlit ל-React/Next.js עם `FastAPI` backend לאחר ה-MVP.
+
+21.1 מודל עסקי מוצע (Monetization – Freemium)
+- **Free Tier:**
+  - ניתוח מניה בודדת (מלא: Quality + Valuation + Verdict).
+  - מוגבל ל-3–5 ניתוחים ביום.
+  - אין שמירת היסטוריה.
+- **Pro Tier ($14.99/חודש או $119/שנה – הצעה מעודכנת):**
+  - Screener – סריקת universe שלם.
+  - Watchlist עם התראות.
+  - היסטוריית ניתוחים.
+  - ייצוא PDF.
+  - Sensitivity Analysis.
+  - AI Summary.
+  - ניתוחים ללא הגבלה.
+- **Advisor / Enterprise ($39.99/חודש+):**
+  - API / export מתקדם.
+  - portfolio analytics.
+  - white-label / PDF מתקדם / usage גבוה.
+- **הכנה טכנית ב-MVP:** אין צורך במערכת תשלומים, אבל:
+  - לבנות `user_tier` flag (free/pro/advisor) בקונפיגורציה.
+  - לבנות rate limiter בסיסי (counter לפי session).
+  - לוודא שכל feature שמיועד ל-premium עובר דרך `check_tier()` function.
+- **אין לדחות את החשיבה הזו** – ארכיטקטורה שמזריקה tier check מוקדם חוסכת refactoring יקר בהמשך.
+
+22. סדר ביצוע מומלץ בפועל
+1. להקים שלד פרויקט.
+2. לממש data provider ו-normalizer.
+3. לממש metrics engine.
+4. לממש valuation engine.
+5. להוסיף scoring והסברים.
+6. לבנות UI למניה בודדת.
+7. להוסיף screener.
+8. להוסיף בדיקות, cache ו-polish.
+
+23. תוצר סופי רצוי
+בסוף התהליך צריך להיות מוצר שכולל:
+- אפליקציית Streamlit עובדת.
+- מנוע אנליזה מסודר ומודולרי.
+- קוד בדיקות בסיסי.
+- תיעוד התקנה והרצה.
+- אפשרות לניתוח מניה בודדת וסריקת רשימה.
+
+24. המלצה אופרטיבית
+להתחיל מיד מ-MVP טכני קטן, לא מכל המערכת בבת אחת.
+הסדר הנכון הוא:
+- קודם נתונים
+- אחר כך חישובים
+- אחר כך valuation
+- אחר כך UI
+- ורק בסוף screener רחב ושיפורים
+
+כך מתקבלת התקדמות מהירה, סיכון נמוך יותר, ויכולת לבדוק כל שכבה לפני שממשיכים.
+
+25. קניין רוחני, רישוי ותאימות מסחרית
+
+25.1 מתודולוגיה ומינוח
+- האפליקציה מבוססת על עקרונות השקעות ערך כלליים (Value Investing) כפי שפורסמו בספרות מקצועית פתוחה (Graham, Buffett, ועוד).
+- **אין שימוש בשמות מסחריים רשומים** כגון "Rule #1™", "Sticker Price™" או "Big 4™" – אלו שייכים לזכיין שלהם (Phil Town / Rule One Investing).
+- המינוח באפליקציה הוא גנרי: "Fair Value", "Growth Pillars", "Value Analysis", "Margin of Safety".
+- יש לוודא שגם בתיעוד הטכני, בקוד, ובממשק המשתמש לא מופיעים מונחים מוגנים.
+
+25.2 הקרדטה המומלצת (Disclaimer)
+באפליקציה ובעמוד About יש להציג:
+> "BestInvest is an educational tool that applies publicly known value investing principles.
+> It is inspired by the works of Benjamin Graham, Warren Buffett, and other value investing practitioners.
+> This is not financial advice. Always do your own research and consult a licensed financial advisor."
+
+הערת עבודה על מותג:
+- השם `BestInvest` עלול להתנגש עם מותגים קיימים בתחום ההשקעות, ובפרט עם `Bestinvest` הבריטי.
+- לפני כל מיתוג, דומיין, או השקה מסחרית, יש לבצע **בדיקת סימן מסחר** בישראל, בארה"ב, ובשווקים רלוונטיים.
+- עד לסיום בדיקה משפטית, יש להתייחס ל-`BestInvest` כ-**working title** בלבד.
+- מומלץ להתחיל כבר עכשיו short-list לשם חלופי, ולא לדחות זאת לשלבי השקה.
+
+25.3 מקורות נתונים – רישוי מסחרי
+- **yfinance**: מבוסס על Yahoo Finance API. תנאי השימוש של Yahoo אוסרים שימוש מסחרי. המימוש הנוכחי מתאים לפיתוח ובדיקות בלבד.
+- מעבר לנושא הרישוי: יש לצפות לכך ש-`yfinance` יהיה **לא מספיק אמין עבור 10 שנות fundamentals**, במיוחד ב-`FCF`, `Equity`, `Cash Flow`, ונתוני שדות חלקיים/משתנים.
+- כלל מוצרי חשוב: כאשר יש ספק אם הבעיה היא בעסק או בנתונים, עדיף להחזיר `Insufficient Data` ולא `Fail` מטעה.
+- **לפני השקה מסחרית** (אפילו freemium), יש להחליף ל-provider בעל רישוי מסחרי:
+- המלצה פרקטית: אם מתוכננת בטא ציבורית/דמו ציבורי, עדיף לעבור ל-`FMP` כבר ב-Sprint 1 ולא לחכות לשלב התשלום.
+  - תקציב עבודה מומלץ: **FMP Starter ~$29/month לפני כל public testing**.
+  - Financial Modeling Prep (FMP) – תוכנית חינם מוגבלת, premium בתשלום
+  - Alpha Vantage – מפתח חינמי עם rate limit, premium לשימוש מסחרי
+  - Polygon.io / Twelve Data / EOD Historical Data – חלופות נוספות
+- **שכבת ה-provider abstraction** שכבר מוגדרת ב-PRD (סעיף 5) מאפשרת החלפה ללא שינוי לוגיקה עסקית.
+- יש לתעד בקוד: `# WARNING: yfinance is for development only. Replace with licensed provider before commercial deployment.`
+
+25.4 Disclaimer משפטי בממשק
+- בכל עמוד ניתוח יש להציג footer קבוע:
+  "המידע מוצג למטרות לימוד בלבד ואינו מהווה ייעוץ השקעות. אין אחריות על דיוק הנתונים."
+- עמוד "Terms of Use" נפרד – ייכתב לפני גרסת beta ציבורית.
+- לפני השקה ציבורית/מסחרית יש לקבל **ייעוץ משפטי מקומי** על נוסח ה-disclaimer בעברית ובאנגלית ועל מיקום התצוגה שלו במוצר.
+
+25.5 בדיקה לפני שחרור
+- לעבור על כל הקוד ו-UI ולוודא: אין שמות מסחריים רשומים, אין ציטוטים ישירים מספרים ללא אישור, ויש disclaimer בכל מקום רלוונטי.
+
+26. פירוק מפורט למשימות ביצוע – לפי סדר עבודה נכון
+
+מטרת הסעיף
+להפוך את ה-PRD לרשימת משימות פיתוח ברורה, כך שאפשר יהיה לעבוד צעד-צעד בלי לקפוץ קדימה ובלי לשבור שכבות תלויות.
+
+כללי עבודה מחייבים
+- לא בונים יותר מספרינט אחד קדימה.
+- לא מתחילים UI לפני שיש תוצאות backend יציבות.
+- לא מתחילים Screener לפני שמניה בודדת עובדת מקצה לקצה.
+- כל משימה מסתיימת רק אחרי בדיקה ידנית או אוטומטית רלוונטית.
+- כל שינוי בנתונים או בנוסחאות חייב להחזיר גם `flags` וגם `explanation_text`.
+
+שלב A – הקמת בסיס הפרויקט
+
+Task A1 – יצירת שלד תיקיות
+מטרה:
+- ליצור את מבנה התיקיות בדיוק לפי סעיף 7.
+
+תוצרים:
+- `app.py`
+- `requirements.txt`
+- `.env.example`
+- `README.md`
+- כל תיקיות `src/` ו-`tests/`
+
+תלות:
+- אין.
+
+השלמה:
+- מבנה הפרויקט קיים ומסודר.
+
+Task A2 – הגדרת סביבת Python ותלויות
+מטרה:
+- להגדיר את כל הספריות הנדרשות ל-MVP.
+
+תתי-משימות:
+- להוסיף `streamlit`
+- להוסיף `pandas`
+- להוסיף `numpy`
+- להוסיף `plotly`
+- להוסיף `aiohttp`
+- להוסיף `fmp`/client wrapper או מימוש HTTP ישיר ל-`FMP`
+- להוסיף `yfinance`
+- להוסיף `pydantic`
+- להוסיף `pydantic-settings`
+- להוסיף `pytest`
+- להוסיף `hypothesis`
+- להוסיף `vcrpy` כאופציונלי לבדיקות מוקלטות
+- להוסיף `ruff`
+- להוסיף `sentry-sdk` עבור hardening / beta
+- לשקול `scipy` כאופציונלי לפיתוח עתידי
+
+תוצרים:
+- `requirements.txt` מלא.
+
+תלות:
+- Task A1.
+
+השלמה:
+- הפרויקט ניתן להתקנה מקומית ללא שגיאות import בסיסיות.
+
+Task A3 – הגדרת config בסיסי
+מטרה:
+- לייצר קובץ settings מרכזי לכל קונפיגורציית MVP.
+
+הנחיית מימוש:
+- **`settings.py` מבוסס `pydantic-settings` עם קיבוץ ל-4 מחלקות**. רשימה שטוחה של 40+ פרמטרים הופכת לבלתי ניתנת לניהול — לקבץ מעכשיו.
+
+תתי-משימות:
+
+**ValuationConfig (pydantic BaseSettings):**
+- `MARR: float = 0.15`
+- `MAX_PE_CAP: int = 25`
+- `MAX_GROWTH_CAP: float = 0.25`
+- `WINDAGE_FACTOR: float = 0.75`
+- `DYNAMIC_WINDAGE_ENABLED: bool = False`
+- `WINDAGE_MIN: float = 0.65`, `WINDAGE_MAX: float = 0.85`
+- `QUALITY_GATE_THRESHOLD: int = 40`
+- `MARR_MODE: str = "static"` (עתידי: `risk_free_plus_premium`)
+- `RISK_FREE_RATE_SOURCE: str = "manual"` (placeholder)
+
+**QualityConfig (pydantic BaseSettings):**
+- `MIN_MARKET_CAP: int = 2_000_000_000`
+- `STATUTORY_TAX_RATE: float = 0.21`
+- `BUSINESS_MODEL_NOTE_MIN_LENGTH: int = 15`
+- `NORMALIZATION_WINDOW_YEARS: int = 3`
+- `MIN_DIVIDEND_YEARS_GRAHAM: int = 20`
+- `CYCLICAL_SECTORS: list[str]` (energy, materials, industrials…)
+- `FINANCIAL_SECTORS: list[str]` (financials, insurance…)
+- `REIT_SECTORS: list[str]`, `UTILITY_SECTORS: list[str]`
+
+**DataConfig (pydantic BaseSettings):**
+- `PRIMARY_DATA_PROVIDER: str = "fmp"`
+- `FALLBACK_DATA_PROVIDER: str = "yfinance"`
+- `FMP_API_KEY: str` (מ-.env, ללא ברירת מחדל)
+- `REQUEST_TIMEOUT: int = 10`
+- `MAX_RETRIES: int = 3`
+- `RETRY_DELAY_MIN: float = 1.0`, `RETRY_DELAY_MAX: float = 3.0`
+- `CURRENT_PRICE_TTL_MINUTES: int = 15`
+- `HISTORICAL_CACHE_TTL_DAYS: int = 1`
+- `PRICE_REFRESH_MARKET_HOURS_ONLY: bool = True`
+- `PROVIDER_CONCURRENCY_LIMIT: int = 5`
+
+**AppConfig (pydantic BaseSettings):**
+- `STREAMLIT_IS_PROTOTYPE: bool = True`
+- `USER_TIER: str = "free"` (free | pro | advisor)
+- `AI_SUMMARY_ENABLED: bool = False` (feature flag, off by default)
+- `AI_SUMMARY_PROVIDER: str = "openai"` (openai | anthropic | gemini)
+- `AI_SUMMARY_MAX_TOKENS: int = 300`
+- `SENTRY_DSN: str = ""` (ריק = Sentry כבוי)
+
+למלא ב-`.env.example` את כל השדות החובה עם ערכים לדוגמה.
+
+תוצרים:
+- `src/config/settings.py` (4 מחלקות + `get_settings()` factory)
+- `.env.example`
+
+תלות:
+- Task A1.
+
+השלמה:
+- כל פרמטרי המערכת נטענים ממקום אחד.
+
+Task A4 – הגדרת logging ותשתיות עזר
+מטרה:
+- לאפשר tracing בסיסי של בקשות, שגיאות וסיבת כשל.
+
+תתי-משימות:
+- ליצור logger אחיד
+- להוסיף formatting לוגים
+- להוסיף helper לזמני ריצה
+
+תוצרים:
+- `src/utils/logging_utils.py`
+- `src/utils/dates.py`
+- `src/utils/formatters.py`
+
+תלות:
+- Task A1.
+
+השלמה:
+- קל להבין מה נכשל ולמה.
+
+Task A5 – הכנת fixtures לבדיקות
+מטרה:
+- להכין נתונים סטטיים לבדיקות מבודדות.
+
+תתי-משימות:
+- ליצור `tests/fixtures/`
+- לשמור payloads לדוגמה עבור `AAPL`
+- לשמור payloads חלקיים למקרי חוסר נתונים
+- לשמור payloads למקרי `currency_mismatch`
+- לשמור payloads למקרי `TTM vs Annual`
+- לשמור payloads לחברה עם הון עצמי שלילי (למשל SBUX / MCD)
+- לשמור payloads לחברה ציקלית (למשל XOM)
+- לשמור payloads לבנק/חברה פיננסית (למשל JPM)
+- להחליט אם להשתמש ב-`vcrpy` להקלטת קריאות אמיתיות בנוסף ל-fixtures ידניים
+
+תוצרים:
+- קבצי fixture בפורמט JSON או CSV.
+
+תלות:
+- Task A1.
+
+השלמה:
+- אפשר לכתוב בדיקות בלי תלות ב-API חי.
+
+Task A6 – הקמת CI/CD בסיסי
+מטרה:
+- להבטיח שכל push/PR מוודא שהקוד תקין מההתחלה.
+
+תתי-משימות:
+- ליצור `.github/workflows/ci.yml`
+- להגדיר step ל-lint (ruff או flake8)
+- להגדיר step ל-pytest
+- להגדיר step ל-format check (black --check)
+- ליצור `Makefile` או scripts ב-`pyproject.toml`: `test`, `lint`, `format`
+
+תוצרים:
+- `.github/workflows/ci.yml`
+- `Makefile` (אופציונלי)
+
+תלות:
+- Tasks A1-A2.
+
+השלמה:
+- CI pipeline ירוק על commit ראשוני.
+
+Task A7 – הקמת תשתית analytics בסיסית
+מטרה:
+- לאפשר מעקב אחרי פעולות משתמש מהיום הראשון.
+
+תתי-משימות:
+- ליצור `src/analytics/tracker.py`
+- להגדיר טבלת events ב-SQLite: `timestamp, event_type, ticker, details`
+- לממש `track_event(event_type, ticker, details)` function
+- לוודא שאין שמירה של מידע מזהה אישי
+
+תוצרים:
+- `src/analytics/tracker.py`
+- טבלת `analytics_events` ב-SQLite
+
+תלות:
+- Task A4 (SQLite infrastructure).
+
+השלמה:
+- ניתן לעקוב אחרי events בסיסיים.
+
+Task A8 – החלטות יסוד וולידציית provider
+מטרה:
+- לסגור מוקדם את הסיכונים האסטרטגיים והטכניים שהכי יקרים לשינוי בהמשך.
+
+תתי-משימות:
+- לפתוח חשבון `FMP`
+- לאמת coverage של 10 טיקרי reference המוגדרים בזה:
+  - `AAPL` — large-cap tech, דוגמא סטנדרטית.
+  - `MSFT` — large-cap tech #2, שונה מאפל במבנה ההכנסות.
+  - `JNJ` — healthcare / dividend aristocrat, צמיחה יציבה.
+  - `JPM` — financial sector, `ROIC` לא רלוונטי, `sector_financial_flag`.
+  - `SBUX` — negative equity (מערכת buybacks), `negative_equity_flag`.
+  - `XOM` — cyclical energy, `cyclical_sector_flag`.
+  - `O` (Realty Income) — REIT, `sector_reit_flag`, metrics שונים.
+  - `KO` — consumer staples / dividend king, נתונים איכותיים לאורך זמן.
+  - `TSLA` — high-growth / אין דיבידנדים בעבר, P/E בעייתי, `MAX_PE_CAP` בדיקה.
+  - `BRK-B` — conglomerate / אין דיבידנד, `methodology_mismatch` צפוי.
+- לכתוב ADR: `Streamlit is prototype UI; React + FastAPI is production target`
+- לתעד `FMP` כ-provider ראשי ו-`yfinance` כ-fallback בלבד
+- להכין short-list של 3 שמות חלופיים למותג
+
+תוצרים:
+- מסמך ADR ראשון
+- רשימת reference tickers עם תוצאות בדיקה
+- החלטת provider כתובה ומחייבת
+
+תלות:
+- Tasks A1-A3.
+
+השלמה:
+- סיכוני data/platform/branding המרכזיים תועדו וטופלו ברמת תכנון.
+
+שלב B – שכבת ספקי נתונים ו-normalization
+
+Task B1 – תכנון מודל provider interface
+מטרה:
+- להגדיר חוזה אחיד לכל ספק נתונים.
+
+תתי-משימות:
+- להגדיר methods נדרשים
+- להגדיר אותם כ-`async` כברירת מחדל
+- להגדיר מבנה תוצאה אחיד
+- להגדיר fields של `data_source` ו-`source_confidence`
+- להגדיר סדר עדיפויות provider: ראשי ואז fallback
+
+תוצרים:
+- `src/data/providers.py` עם interface / abstract base.
+
+תלות:
+- Tasks A1-A4.
+
+השלמה:
+- אפשר לממש ספקים שונים מבלי לשנות את שאר הקוד.
+
+Task B2 – מימוש FMP provider
+מטרה:
+- למשוך price data ו-financial statements מה-provider הראשי.
+
+תתי-משימות:
+- למשוך פרטי חברה
+- למשוך מחיר נוכחי
+- למשוך דוחות שנתיים
+- למשוך מידע על חוב
+- למשוך `cash` אם קיים
+- למשוך `net_income` אם קיים
+- למשוך `operating_income` ו-`pretax_income` לצורך חישוב NOPAT
+- למשוך `tax_expense` לחישוב Effective Tax Rate
+- למשוך `gross_margin` או שדות לחישובו אם קיימים
+- למשוך `current_assets` ו-`current_liabilities` אם קיימים
+- למשוך `total_liabilities` לצורך חישוב NCAV
+- למשוך `depreciation_amortization` לצורך חישוב Owner Earnings
+- למשוך `capital_expenditure` (CapEx) לצורך Owner Earnings
+- למשוך `shares_outstanding` אם קיים
+- למשוך נתוני `P/E` היסטוריים אם זמינים
+- למשוך `market_cap`
+- למשוך `book_value_per_share` או לחשב מ-Equity / shares_outstanding
+- למשוך `dividend_yield` ו-`payout_ratio` אם זמינים
+- למשוך `analyst_growth_estimate` אם זמין
+- למשוך `insider_ownership` אם זמין
+- למשוך `sector` לצורך זיהוי ציקלי/פיננסי
+- לסמן לכל payload `source_confidence` כדי להבחין בין חוסר נתונים אמיתי לבין מגבלת ספק
+- למשוך benchmark ticker (`SPY` או equivalent) לצורך חישוב `benchmark_5y_cagr`
+
+תוצרים:
+- מימוש ראשון ב-`src/data/providers.py`
+- provider ראשי שמיועד גם לדמו/בטא מוקדמת
+
+תלות:
+- Task B1.
+
+השלמה:
+- ניתן לשלוף raw data למניה אחת.
+
+Task B2.1 – מימוש yfinance fallback provider
+מטרה:
+- להחזיק ספק משני לפיתוח, smoke tests וחילוץ חירום כאשר ה-provider הראשי נכשל.
+
+תתי-משימות:
+- למשוך subset של price data ו-financial statements
+- לסמן `provider_fallback_used = true` כאשר הופעל
+- להוסיף warning ברור: `development only / non-commercial`
+- לוודא שה-service layer מחליף אליו רק לפי policy מוגדרת
+
+תוצרים:
+- `YFinanceProvider` ממומש ומחובר כ-fallback
+
+תלות:
+- Task B1.
+
+השלמה:
+- קיים fallback טכני מבלי להפוך את Yahoo לבסיס המוצר.
+
+Task B3 – rate limiting, retry, timeout
+מטרה:
+- להגן על המערכת מחסימות API וקריאות שבורות.
+
+תתי-משימות:
+- להוסיף delay רנדומלי בין בקשות bulk
+- להוסיף retries מדורגים
+- להוסיף timeout עקבי
+- להוסיף concurrency limit כדי לא לירות יותר מדי בקשות במקביל
+- להוסיף logging לכל כשל בקשה
+
+תוצרים:
+- לוגיקת throttling בתוך provider.
+
+תלות:
+- Task B2.
+
+השלמה:
+- provider לא יורה בקשות ברצף אגרסיבי.
+
+Task B4 – בניית normalizer לנתונים פיננסיים
+מטרה:
+- להמיר raw data למבנה שנתי עקבי בן 10 שנים.
+
+תתי-משימות:
+- ליישר שמות שדות
+- לבחור רק `Annual`
+- למנוע ערבוב עם `TTM`
+- לנקות nulls בסיסיים
+- ליישר סדר כרונולוגי
+- לשמר raw metadata קריטי
+
+תוצרים:
+- `src/data/normalizer.py`
+
+תלות:
+- Task B2.
+
+השלמה:
+- מתקבל מבנה נתונים אחיד לחישובים.
+
+Task B5 – טיפול במטבעות
+מטרה:
+- למנוע שגיאות valuation שנובעות מחוסר התאמה בין מטבע מחיר למטבע הדוחות.
+
+תתי-משימות:
+- לזהות מטבע מחיר
+- לזהות מטבע דוחות
+- להשוות ביניהם
+- אם יש mismatch: לבצע normalization או להחזיר `currency_mismatch`
+- לתעד את ההחלטה ב-`flags`
+
+תוצרים:
+- הרחבה ל-`src/data/normalizer.py`
+
+תלות:
+- Task B4.
+
+השלמה:
+- אין חישובי מחיר על נתונים במטבעים לא תואמים בלי סימון ברור.
+
+Task B6 – data quality flags
+מטרה:
+- לסמן אמינות וכשירות של הנתונים לפני מעבר למנוע החישוב.
+
+תתי-משימות:
+- `insufficient_history`
+- `currency_mismatch`
+- `annual_only_confirmed`
+- `missing_key_fields`
+- `provider_fallback_used`
+- `loaded_from_local_cache`
+
+תוצרים:
+- metadata איכות נתונים כחלק מהפלט.
+
+תלות:
+- Tasks B4-B5.
+
+השלמה:
+- כל מניה מגיעה למנוע החישוב עם context של איכות הנתונים.
+
+Task B7 – בדיקות שכבת provider/normalizer
+מטרה:
+- לוודא שהנתונים מתנרמלים נכון ללא תלות ברשת.
+
+תתי-משימות:
+- test ל-provider mocked
+- test ל-annual-only
+- test ל-`currency_mismatch`
+- test לחוסר נתונים
+
+תוצרים:
+- `tests/test_normalizer.py`
+- tests ראשוניים ל-provider
+
+תלות:
+- Tasks A5, B2-B6.
+
+השלמה:
+- שכבת הנתונים יציבה מספיק להמשיך לחישובים.
+
+שלב C – מנוע metrics ואיכות עסק
+
+Task C1 – הגדרת מודלי תוצאה
+מטרה:
+- לקבע אובייקטים ברורים לקלט ולפלט של האנליזה.
+
+תתי-משימות:
+- מודל financial history
+- מודל metric result
+- מודל analysis result
+- להוסיף flags ל-`methodology_mismatch`, `sector_reit_flag`, `sector_utility_flag`, `sector_insurance_flag`
+- **להוסיף `analysis_version: str`** (למשל `"v1.0"`) לכל `AnalysisResult`. כשמשקלים, metrics, או מדיניות CAGR משתנים — הגרסה עולה. מונע בלבול כשמשתמש רואה verdict שונה בין גרסאות מודל. להציג למשתמש כשהתוצאה התבססה על גרסת מודל ישנה: `"ניתוח זה בוצע עם מודל v1.0 – גרסה עדכנית זמינה"`. לשמור mapping של `version → changelog` ב-`src/analysis/version_history.py`.
+
+תוצרים:
+- `src/analysis/models.py`
+- `src/analysis/version_history.py` (registry קטן: version string → תיאור קצר של שינויים)
+
+תלות:
+- Tasks B4-B6.
+
+השלמה:
+- יש schema ברור לכל שכבת האנליזה.
+- כל `AnalysisResult` נושא `analysis_version` שמזוהה חד-ערכית.
+
+Task C2 – helper לחישובי CAGR
+מטרה:
+- לממש חישובי CAGR עם מדיניות edge cases של ה-PRD.
+
+תתי-משימות:
+- לחשב CAGR רגיל
+- להחזיר `N/A` כש-`beginning_value <= 0`
+- לאפשר `base_year_normalized` במקרה של שנת בסיס חריגה חד-פעמית כשהסדרה העסקית עדיין סבירה
+- לחשב `normalized_beginning_value` מחלון של 3 שנים כאשר הופעל נרמול
+- לסמן `growth_stability_fail`
+- לייצר `reason_code`
+
+תוצרים:
+- helper בתוך `src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- חישוב CAGR לא נשבר על ערכים שליליים או אפסיים.
+
+Task C3 – חישוב Growth Pillars (ארבעת עמודי הצמיחה)
+מטרה:
+- לחשב צמיחה עבור EPS, Revenue, Equity, FCF.
+
+תתי-משימות:
+- 1Y CAGR
+- 3Y CAGR
+- 5Y CAGR
+- 10Y CAGR
+- קביעת pass/fail לכל מדד
+
+תוצרים:
+- פונקציות Growth Pillars ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C2.
+
+השלמה:
+- מתקבלת תמונת צמיחה מלאה לעסק.
+
+Task C4 – חישוב ROIC
+מטרה:
+- להעריך אם החברה שומרת על תשואה טובה על ההון המושקע.
+
+תתי-משימות:
+- לחשב NOPAT לפי `Operating Income * (1 - Effective Tax Rate)`
+- לחשב Effective Tax Rate מתוך הדוחות; fallback ל-statutory rate מהקונפיג
+- לחשב Invested Capital = Equity + LT Debt - Cash
+- לטפל ב-`Invested Capital <= 0`: להחזיר N/A עם `negative_invested_capital` flag
+- לטפל בהון עצמי שלילי: לסמן `negative_equity_flag`, לדלג על ROIC
+- לבדוק consistency לאורך זמן
+- לקבוע pass/fail
+
+תוצרים:
+- לוגיקת ROIC ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- יש הערכת ROIC עקבית והסבר מתאים.
+
+Task C4.1 – חישוב ROE כאינדיקטור משני
+מטרה:
+- לספק אינדיקציה נוספת לרווחיות על ההון כאשר `ROIC` חסר או חלקי.
+
+תתי-משימות:
+- לחשב `ROE = Net Income / Equity`
+- להחזירו כ-secondary indicator
+- לתעד מתי נעשה שימוש בו במקום `ROIC`
+
+תוצרים:
+- לוגיקת ROE ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- יש indicator משני כאשר `ROIC` חסר או חלקי.
+
+Task C4.2 – gross margin trend / moat proxy
+מטרה:
+- להוסיף proxy תפעולי לחפיר כלכלי.
+
+תתי-משימות:
+- לחשב או למשוך `gross_margin`
+- לבדוק יציבות/מגמה
+- לשלב ב-`moat_proxy_score`
+
+תוצרים:
+- לוגיקת `gross_margin_trend` ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- איכות העסק נשענת לא רק על ROIC אלא גם על רמזי כוח תמחור.
+
+Task C5 – חישוב Debt / FCF
+מטרה:
+- לבדוק אם החוב ארוך הטווח סביר ביחס לתזרים.
+
+תתי-משימות:
+- לחשב שנים לכיסוי חוב
+- לטפל ב-`FCF <= 0`
+- לקבוע pass/fail
+
+תוצרים:
+- לוגיקת Debt/FCF ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- מתקבל מדד חוב ברור ולא מטעה.
+
+Task C6 – בדיקת דילול מניות
+מטרה:
+- למדוד האם העסק מייצר ערך או מדלל בעלי מניות.
+
+תתי-משימות:
+- לחשב trend של `shares_outstanding`
+- לסמן `dilution_flag`
+- להגדיר severity
+- להעניק `buyback_bonus` כאשר מספר המניות יורד לאורך זמן
+
+תוצרים:
+- לוגיקת dilution ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- דילול מניות נכנס לשיקול איכות העסק.
+
+Task C6.1 – earnings stability check
+מטרה:
+- לבדוק יציבות רווחים לאורך זמן, לא רק CAGR.
+
+תתי-משימות:
+- לספור שנים שליליות ב-EPS
+- לבדוק תנודתיות שנתית
+- לזהות ירידות חריפות חוזרות
+- להפיק `earnings_stability_score`
+
+תוצרים:
+- לוגיקת stability ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- חברות תנודתיות לא יקבלו Pass רק בגלל נקודת סוף חזקה.
+
+Task C6.2 – current ratio check
+מטרה:
+- להוסיף בדיקת נזילות בסיסית ברוח Graham.
+
+תתי-משימות:
+- לחשב `Current Ratio`
+- להחזיר flag כאשר הוא נמוך
+- לשלב באיכות העסק כ-signal משני
+
+תוצרים:
+- לוגיקת liquidity ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- נזילות חלשה מזוהה מוקדם ולא נבלעת בציון הכללי.
+
+Task C6.3 – sector methodology flags
+מטרה:
+- לזהות סקטורים שבהם מדדי Value Investing קלאסיים דורשים התאמה.
+
+תתי-משימות:
+- לזהות `sector_reit_flag`
+- לזהות `sector_utility_flag`
+- לזהות `sector_insurance_flag`
+- להחזיר `methodology_mismatch` כאשר metric מרכזי אינו מתאים לסקטור
+- לצרף explanation מתאים במקום Fail מטעה
+
+תוצרים:
+- helper sector flags ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- סקטורים בעייתיים מזוהים ומוסברים נכון.
+
+Task C7 – business quality summary
+מטרה:
+- לאחד את כל מדדי איכות העסק למבנה קריא.
+
+תתי-משימות:
+- לאחד Growth Pillars
+- לאחד ROIC
+- לאחד ROE משני
+- לאחד Debt/FCF
+- לאחד dilution
+- לאחד moat proxies
+- לאחד earnings stability
+- לאחד current ratio
+- להחזיר דגלים והסברים
+
+תוצרים:
+- פלט analysis איכות עסק.
+
+תלות:
+- Tasks C3-C6.
+
+השלמה:
+- יש בסיס מלא לחישובי score.
+
+Task C8 – בדיקות metrics
+מטרה:
+- לוודא שהמתמטיקה תקינה ומכסה edge cases.
+
+תתי-משימות:
+- test ל-CAGR רגיל
+- test ל-CAGR שלילי
+- test ל-ROIC עם NOPAT מחושב
+- test ל-ROIC עם Invested Capital שלילי
+- test ל-ROIC עם הון עצמי שלילי
+- test ל-ROE
+- test ל-Debt/FCF
+- test לדילול מניות
+- test ל-earnings stability
+- test ל-gross margin trend
+- test ל-current ratio
+- test ל-`cyclical_sector_flag` ו-`sector_financial_flag`
+- test ל-NCAV חיובי ושלילי
+- test ל-`small_cap_flag`
+- test ל-Owner Earnings
+- test ל-`base_year_normalized` במקרה של שנת בסיס חריגה חד-פעמית
+- test ל-`methodology_mismatch` עבור REIT / Utility / Insurance
+- test ל-`dividend_paid_years` ב-`Graham Strict Mode`
+
+תוצרים:
+- `tests/test_metrics.py`
+
+תלות:
+- Tasks A5, C2-C7.
+
+השלמה:
+- מנוע metrics יציב ומגובה בטסטים.
+
+Task C9 – בדיקת NCAV (Net Current Asset Value)
+מטרה:
+- לזהות הזדמנויות "net-net" גרהאמיות.
+
+תתי-משימות:
+- לחשב `NCAV = Current Assets - Total Liabilities`
+- לחשב `NCAV Per Share = NCAV / Shares Outstanding`
+- להשוות ל-Current Price: אם NCAV/Share > Price → `ncav_opportunity_flag`
+- לטפל ב-NCAV שלילי (רוב החברות): לא להציג
+- לוודא ש-`total_liabilities` נמשך ב-Task B2
+
+תוצרים:
+- פונקציית NCAV check ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- ניתן לזהות net-net opportunities.
+
+Task C10 – בדיקת שווי שוק מינימלי
+מטרה:
+- לסמן חברות קטנות מדי עבור Defensive Investor.
+
+תתי-משימות:
+- להשוות `market_cap` ל-`MIN_MARKET_CAP` מהקונפיגורציה
+- אם מתחת → להחזיר `small_cap_flag`
+- אם חסר → לסמן `market_cap_missing`
+
+תוצרים:
+- helper ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- חברות קטנות מדי מזוהות מוקדם.
+
+Task C11 – חישוב Owner Earnings
+מטרה:
+- לחשב מדד Buffett ל-"כוח רווח אמיתי".
+
+תתי-משימות:
+- לחשב `Owner Earnings = Net Income + D&A - CapEx`
+- אם D&A חסר, להחזיר `N/A`
+- לסמן caveat / tooltip hint עבור חברות asset-light שבהן המדד עלול להיות מנופח
+- להציג לצד FCF כמדד השוואה
+- לשמור בתוצאות כ-`owner_earnings`
+
+תוצרים:
+- פונקציית Owner Earnings ב-`src/analysis/metrics.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- יש מדד רווחיות נוסף מבוסס Buffett.
+
+שלב D – מנוע valuation
+
+Task D1 – בחירת שיעור צמיחה שמרני
+מטרה:
+- להפיק `g` שמרני מתוך הנתונים ההיסטוריים והערכות אנליסטים.
+
+תתי-משימות:
+- לממש את כלל הבחירה: `g = min(Equity CAGR 5Y, EPS CAGR 5Y, Revenue CAGR 5Y, Analyst Estimate, MAX_GROWTH_CAP)`
+- לתת עדיפות ל-Equity CAGR כמדד מרכזי כדי Phil Town
+- לדלג על Analyst Estimate אם חסר
+- להגביל ערכים אגרסיביים עם `MAX_GROWTH_CAP = 25%`
+- להפעיל **Windage factor**: `g_final = g_selected * WINDAGE_FACTOR`
+- לשמור גם `g_selected` וגם `g_final` בתוצאות
+- להכין hook ל-`dynamic windage` עתידי לפי איכות עסק ואיכות נתונים
+- לטפל ב-`g` שלילי או לא אמין
+- לסמן `growth_divergence_flag` אם יש פער גדול בין המדדים השונים
+
+תוצרים:
+- helper valuation growth ב-`src/analysis/valuation.py`
+
+תלות:
+- Tasks C3-C7.
+
+השלמה:
+- יש קלט שמרני ולא פרוע לחישוב שווי.
+
+Task D2 – חישוב Future P/E
+מטרה:
+- ליישם את כלל בחירת Future P/E שנקבע ב-PRD.
+
+תתי-משימות:
+- לחשב `historical median P/E` אם זמין
+- לחשב `2 * g_percent`
+- לקחת minimum
+- ליישם `MAX_PE_CAP`
+- להפעיל fallback אם אין נתון אמין
+
+תוצרים:
+- לוגיקת `Future P/E` ב-`src/analysis/valuation.py`
+
+תלות:
+- Task D1.
+
+השלמה:
+- קיים מכפיל עתידי מוגדר היטב.
+
+Task D2.1 – שער איכות (Quality Gate) לפני valuation
+מטרה:
+- למנוע חישוב Fair Value לעסקים חלשים שמטעים את המשתמש.
+
+תתי-משימות:
+- לבדוק `business_quality_score >= QUALITY_GATE_THRESHOLD`
+- אם לא עובר: להחזיר `fair_value = N/A` עם הסבר "העסק לא עומד בסף איכות"
+- לשמור `quality_gate_passed: boolean` בתוצאות
+- לאפשר override בקונפיגורציה (להוריד סף לבדיקות)
+
+תוצרים:
+- Quality Gate check ב-`src/analysis/valuation.py`
+
+תלות:
+- Tasks C7 (business quality score), D1.
+
+השלמה:
+- Fair Value לא מחושב לעסקים שנכשלו בסף איכות.
+
+Task D3 – חישוב Fair Value (שווי הוגן) ו-MOS
+מטרה:
+- לחשב שווי פנימי ומחיר קנייה רצוי.
+
+תתי-משימות:
+- לבחור EPS₀: EPS שנתי סגור אחרון; אם חריג, ממוצע 3 שנים אחרונות (normalized)
+- לסמן `eps_normalized` ב-flags אם נעשה שימוש בממוצע
+- לחשב `Future EPS`
+- לחשב `Future Price`
+- להוון עם `MARR = 15%`
+- לחשב `MOS = 50%`
+- לטפל ב-`N/A`
+
+תוצרים:
+- פונקציות valuation עיקריות
+
+תלות:
+- Task D2.
+
+השלמה:
+- אפשר להחזיר fair value למניה בודדת.
+
+Task D3.1 – חישוב Payback Time
+מטרה:
+- לספק שיטת הערכת שווי נוספת שאינטואיטיבית יותר למתחילים.
+
+תתי-משימות:
+- לחשב כמה שנות FCF צומח (לפי אותו g) צריך כדי לכסות את Market Cap
+- לסווג: `<= 8 שנים = Attractive`, `8-12 = Watch`, `> 12 = Fail`
+- לטפל ב-FCF שלילי או g שלילי: להחזיר `N/A`
+- להציג Payback Time ב-UI לצד Fair Value
+
+תוצרים:
+- לוגיקת Payback Time ב-`src/analysis/valuation.py`
+
+תלות:
+- Task D1 (עבור g), Task C5 (עבור FCF).
+
+השלמה:
+- יש שיטת valuation משלימה שקל להבין.
+
+Task D3.2 – חישוב Graham Number ומדדי Graham
+מטרה:
+- להוסיף הערכת שווי לפי Benjamin Graham.
+
+תתי-משימות:
+- לחשב `Graham Number = sqrt(22.5 * EPS * BVPS)` כאשר שניהם חיוביים
+- לחשב P/E נוכחי ולסמן אם > 15
+- לחשב P/B נוכחי ולסמן אם > 1.5
+- לבדוק כלל Graham: `P/E * P/B < 22.5`
+- אם `graham_strict_mode = true`, לבדוק גם `dividend_paid_years >= MIN_DIVIDEND_YEARS_GRAHAM` כאשר הנתון זמין
+- לטפל ב-EPS <= 0 או Book Value <= 0: להחזיר N/A
+- להחזיר `pe_graham_pass`, `pb_graham_pass`, `graham_number`
+
+תוצרים:
+- לוגיקת Graham ב-`src/analysis/valuation.py`
+
+תלות:
+- Task C1.
+
+השלמה:
+- יש נקודת מבט גרהאמית מלאה לצד הערכת שווי DCF.
+
+Task D3.3 – Reverse DCF ויפורד: MVP-Full (לאחר ש-MVP-Core יציב)
+מטרה:
+- להראות למשתמש איזה שיעור צמיחה משתמע כבר ממחיר השוק הנוכחי.
+
+תתי-משימות:
+- לפתור בקירוב את `g_implied` מתוך מחיר השוק הנוכחי, `MARR`, ו-`Future P/E`
+- להגדיר guardrails לערכים לא סבירים או לא יציבים
+- להציג explanation פשוט: "המחיר הנוכחי מניח בערך X% צמיחה שנתית"
+- לשמור את התוצאה כ-`reverse_dcf_implied_growth`
+
+תוצרים:
+- helper ל-`Reverse DCF` ב-`src/analysis/valuation.py`
+
+תלות:
+- Tasks D1-D3.
+
+השלמה:
+- קיימת זווית valuation נוספת שמסבירה מה השוק כבר מתמחר.
+
+Task D4 – valuation summary
+מטרה:
+- להחזיר פרשנות קריאה למשתמש.
+
+תתי-משימות:
+- לקבוע overpriced / fair / attractive
+- לייצר explanation text
+- להחזיר valuation flags
+- לחשוף הנחות `MARR`, `Future P/E`, ו-`MAX_PE_CAP`
+
+תוצרים:
+- פלט valuation מלא.
+
+תלות:
+- Task D3.
+
+השלמה:
+- valuation מובן ולא רק מספרי.
+
+Task D5 – בדיקות valuation
+מטרה:
+- לוודא שהלוגיקה הפיננסית עקבית.
+
+תתי-משימות:
+- test ל-`Future P/E`
+- test ל-`MARR`
+- test ל-MOS
+- test ל-fallbacks
+- test ל-Payback Time עם נתונים תקינים ועם FCF שלילי
+- test ל-Graham Number עם EPS שלילי ו-Book Value שלילי
+- test ל-P/E ו-P/B Graham תנאים
+- test לבחירת `g` לפי כלל ה-minimum
+- test ל-EPS₀ normalized לעומת EPS רגיל
+- test ל-Windage factor (g_final = g_selected * 0.75)
+- test ל-Quality Gate: עסק מתחת לסף לא מקבל Fair Value
+- test ל-Quality Gate: עסק מעל לסף מקבל Fair Value
+- test ל-explanation כאשר `base_year_normalized = true`
+- test ל-`graham_strict_mode` עם ובלי `dividend_paid_years >= 20`
+- test ל-`Reverse DCF` עבור implied growth סביר ולא סביר
+- test ל-hook של `dynamic windage` כאשר `DYNAMIC_WINDAGE_ENABLED = true`
+
+תוצרים:
+- `tests/test_valuation.py`
+
+תלות:
+- Tasks A5, D1-D4.
+
+השלמה:
+- מנוע valuation מגובה בטסטים דטרמיניסטיים.
+
+שלב E – scoring והסברים
+
+Task E1 – business quality score
+מטרה:
+- לייצר ניקוד לאיכות העסק בלבד.
+
+תתי-משימות:
+- לממש את טבלת המשקלים המפורשת מה-PRD עבור Growth Pillars, ROIC, Moat, Stability, Debt, Liquidity, Dilution, ו-sector adjustments
+- להוסיף threshold mapping: `>= 70 Pass`, `40-69 Watch`, `< 40 Fail`
+- להוסיף `methodology_mismatch` כ-override הסברי ולא כ-fail אוטומטי
+
+תוצרים:
+- `src/analysis/scoring.py`
+
+תלות:
+- Tasks C3-C7.
+
+השלמה:
+- מתקבל `business_quality_score` ברור.
+
+Task E2 – valuation score
+מטרה:
+- לייצר ניקוד לתמחור בלבד.
+
+תתי-משימות:
+- לממש את טבלת המשקלים המפורשת מה-PRD עבור MOS, Fair Value, Payback Time, Graham metrics, ו-confidence modifiers
+- להשוות מחיר נוכחי ל-Fair Value
+- להשוות מחיר נוכחי ל-MOS
+- לשלב Payback Time בציון valuation
+- לשלב Graham Number / P/E / P/B כנתוני השוואה נוספים
+- להחזיר ציון valuation נפרד עם mapping: `>= 70 Attractive`, `40-69 Fair`, `< 40 Overpriced`
+
+תוצרים:
+- לוגיקת valuation score
+
+תלות:
+- Task D4.
+
+השלמה:
+- אפשר להפריד בין עסק טוב למחיר יקר.
+
+Task E3 – pass/watch/fail summary + verdict matrix
+מטרה:
+- לייצר תוצאה סופית קריאה ולא מטעה.
+
+תתי-משימות:
+- לממש את מטריצת ה-verdict (איכות עסק × תמחור) כפי שהוגדרה בסעיף 9
+- להגדיר תנאי `Pass`
+- להגדיר תנאי `Watch`
+- להגדיר תנאי `Fail`
+- להשתמש בשפה מרוככת רגולטורית: `Full Criteria Pass` / `Partial Criteria Match` במקום שפה שנשמעת כהמלצת קנייה
+- להפיק `overall_verdict` לפי המטריצה
+- להפיק `overall_score_summary`
+
+תוצרים:
+- summary לוגי אחיד
+
+תלות:
+- Tasks E1-E2.
+
+השלמה:
+- כל מניה מקבלת verdict ברור והסבר קצר.
+
+Task E4 – explanation text generator
+מטרה:
+- ליצור טקסט ידידותי למתחילים.
+
+תתי-משימות:
+- להסביר איכות עסק
+- להסביר תמחור
+- להסביר flags
+- להסביר חוסר נתונים אם קיים
+- להסביר כש-`base_year_normalized = true` או כש-Fair Value הוגבל בגלל איכות נתונים נמוכה
+- להסביר כשיש `methodology_mismatch` (למשל REIT / חברה צעירה מדי) כדי לא לבלבל עם "עסק גרוע"
+
+תוצרים:
+- explanation builder
+
+תלות:
+- Tasks C7, D4, E3.
+
+השלמה:
+- הפלט מוכן להצגה ב-UI.
+
+Task E5 – service layer (API-ready)
+מטרה:
+- ליצור שכבת service שמאגדת את כל ה-flow של ניתוח מניה בודדת.
+
+תתי-משימות:
+- ליצור `src/services/analysis_service.py`
+- לממש `analyze_ticker(ticker: str, user_inputs: dict) -> AnalysisResult`
+- ה-function מפעיל: data fetch → normalize → metrics → quality gate → valuation → scoring → explanation
+- לוודא שכל קריאה מ-UI עוברת דרך service layer ולא ישירות לפונקציות פנימיות
+- להזריק analytics tracking (Task A7) בכל קריאה
+
+תוצרים:
+- `src/services/analysis_service.py`
+
+תלות:
+- Tasks B1-B7, C1-C11, D1-D5, E1-E4.
+
+השלמה:
+- יש entry point אחד ונקי שה-UI יכול לקרוא לו.
+
+שלב F – UI למניה בודדת
+
+Task F1 – מסך חיפוש בסיסי
+מטרה:
+- לאפשר הזנת ticker והרצת ניתוח.
+
+תתי-משימות:
+- שדה חיפוש
+- כפתור Analyze
+- טעינת מניית דוגמה
+- שמירת תוצאת הניתוח ב-`session_state`
+- יצירת hero section בהתאם למוקאפ
+- הוספת quick-pick tickers
+- הוספת disclaimer בולט
+- **First-Run Experience**: אם `session_state` אינו מכיל ניתוח קודם, להציג אוטומטית `first_run=True` banner: "נסה AAPL כדוגמה" עם CTA אחד שממלא את השדה ומפעיל ניתוח בתליצה אחת. tooltip מונפע באופן הדרגתי (אפשר לדלג על כל תוצאה סקציה ראשונה). `first_run` נסגר לאחר ניתוח אחד מוצלח.
+
+תוצרים:
+- `app.py`
+
+תלות:
+- Tasks B7, C8, D5, E4.
+
+השלמה:
+- משתמש יכול להזין ticker ולהפעיל ניתוח.
+
+Task F2 – מסך overview
+מטרה:
+- להציג תקציר ברור על המניה.
+
+תתי-משימות:
+- שם חברה
+- מחיר נוכחי
+- סטטוס כללי
+- summary קצר
+- כרטיס verdict מרכזי
+- פיצול ויזואלי בין `Business Quality` ל-`Valuation`
+- quick KPI strip
+- badge של `Methodology Mismatch` כאשר הכלי לא מתאים למניה הזו
+
+תוצרים:
+- `src/ui/components.py`
+
+תלות:
+- Task F1.
+
+השלמה:
+- המשתמש מבין מיד מה מצב המניה.
+
+Task F3 – כרטיסי metrics עם רמזור
+מטרה:
+- להמחיש את עקרונות השקעות ערך בצורה נגישה.
+
+תתי-משימות:
+- כרטיס Growth Pillars
+- כרטיס ROIC
+- כרטיס Earnings Stability
+- כרטיס Gross Margin / Moat
+- כרטיס Debt
+- כרטיס Dilution
+- כרטיס Current Ratio
+- מצבי ירוק/צהוב/אדום/אפור
+- accent line לפי סטטוס
+- support ל-sparkline או trend micro-chart כאשר אפשרי
+
+תוצרים:
+- רכיבי KPI ב-`src/ui/components.py`
+
+תלות:
+- Task F2.
+
+השלמה:
+- כל metric מוצג ברור ויזואלית.
+
+Task F4 – Tooltips והסברים
+מטרה:
+- להנגיש מונחים מקצועיים.
+
+תתי-משימות:
+- tooltip ל-ROIC
+- tooltip ל-MOS
+- tooltip ל-Fair Value
+- tooltip ל-dilution
+- tooltip ל-Owner Earnings עם caveat על asset-light / software businesses
+- tooltip עקבי עם icon/help badge בכל metric מרכזי
+
+תוצרים:
+- `src/ui/tooltips.py`
+
+תלות:
+- Task F3.
+
+השלמה:
+- משתמש מתחיל מבין את המונחים הבסיסיים.
+
+Task F5 – גרף valuation
+מטרה:
+- להציג השוואה בין מחיר נוכחי, Fair Value ו-MOS.
+
+תתי-משימות:
+- לבנות chart data
+- להציג Plotly chart
+- להציג טקסט פרשני מתחת לגרף
+- להציג גם valuation parameter cards בהתאם למוקאפ
+- להוסיף verdict box למסך valuation
+- להציג Payback Time לצד Fair Value
+- להציג Graham Number ומדדי P/E, P/B כנתוני השוואה נוספים
+- להציג דיבידנד (yield, payout ratio) אם קיים
+- להציג insider_ownership כ-badge/tooltip אם קיים
+- להציג benchmark context בסיסי מול `S&P 500` לאותה תקופה
+
+תוצרים:
+- `src/ui/charts.py`
+
+תלות:
+- Task D4.
+
+השלמה:
+- valuation מוצג בצורה אינטואיטיבית.
+
+Task F5.1 – benchmark context
+מטרה:
+- להוסיף השוואת הקשר בסיסית מול `S&P 500`.
+
+תתי-משימות:
+- לחשב `benchmark_5y_cagr`
+- להציג comparison קצר מול ביצועי המניה
+- לנסח כהקשר לימודי, לא כהמלצת השקעה
+
+תוצרים:
+- הרחבת `src/ui/charts.py`
+
+תלות:
+- Tasks B2, F5.
+
+השלמה:
+- המשתמש רואה אם קצב הצמיחה/ביצועי המניה בולטים גם מול benchmark בסיסי.
+
+Task F6 – טבלת היסטוריה פיננסית
+מטרה:
+- לאפשר שקיפות על הנתונים שמאחורי החישוב.
+
+תתי-משימות:
+- להציג 10 שנים
+- להציג EPS / Revenue / Equity / FCF / ROIC
+- להציג חסרים באופן ברור
+- לממש expandable section עבור raw data table
+
+תוצרים:
+- רכיב טבלה ב-UI
+
+תלות:
+- Tasks B4-B6, F2.
+
+השלמה:
+- המשתמש יכול לבדוק את הנתונים עצמם.
+
+Task F7 – Circle of Competence ו-Moat Types UI
+מטרה:
+- לאפשר למשתמש להצהיר על הבנת העסק ולבחור סוגי חפיר.
+
+תתי-משימות:
+- להוסיף checkbox "האם אתה מבין את העסק הזה?" למסך ניתוח
+- לשמור תשובה ב-session state כ-`circle_of_competence`
+- להוסיף input קצר חובה: "איך החברה עושה כסף?"
+- לשמור כ-`business_model_note`
+- להציג validation אם הטקסט קצר/חסר
+- להוסיף multi-select checkboxes ל-5 סוגי Moat: Brand, Secret, Toll, Switching, Price
+- לשמור כ-`moat_types_selected`
+- להציג notification אם Circle of Competence = false
+- להציג helper text ודוגמה קצרה ל-`business_model_note` כדי לעודד תשובה עניינית
+- להציג badge "Moat: [types]" אם נבחרו סוגים
+
+תוצרים:
+- רכיבי UI ב-`src/ui/components.py`
+
+תלות:
+- Tasks F2-F6.
+
+השלמה:
+- המשתמש יכול להצהיר על הבנת העסק ולבחור סוגי Moat.
+
+Task F8 – Three Circles Gate UI
+מטרה:
+- להציג checklist ויזואלי של שלושת העיגולים + הסבר עסקי קצר לפני valuation.
+
+תתי-משימות:
+- להציג checklist בראש מסך Valuation: Meaning ✓/✗, Business Model Note ✓/✗, Moat ✓/✗, Management signals
+- אם 2 או יותר מהתנאים לא מולאו: להציג אזהרה בולטת
+- לחבר נתונים מ-`circle_of_competence`, `business_model_note`, `moat_types_selected`, `insider_ownership`
+- soft gate: לא חוסם, אלא מזהיר
+
+תוצרים:
+- רכיב Three Circles Gate ב-`src/ui/components.py`
+
+תלות:
+- Tasks F7, E1.
+
+השלמה:
+- המשתמש מודע אם הוא לא מקיים את 3 התנאים.
+
+Task F10 – Checklist Mode לימודי ויפורד: MVP-Full (לאחר ש-MVP-Core יציב)
+מטרה:
+- לאפשר למשתמש לעבור את הניתוח כתהליך חינוכי שלב-אחר-שלב.
+
+תתי-משימות:
+- להוסיף toggle ל-`Checklist Mode`
+- לחלק את הזרימה לשלבים: Quality → Understanding → Moat → Management → Valuation
+- לדרוש אישור קצר בכל שלב לפני המעבר הבא
+- לשמור progress ב-`session_state`
+
+תוצרים:
+- flow לימודי ב-`app.py` / `src/ui/components.py`
+
+תלות:
+- Tasks F2-F8.
+
+השלמה:
+- המשתמש לא קופץ ישר ל-Fair Value בלי לעבור את השלבים.
+
+Task F9 – כרטיס Hold/Sell guidance
+מטרה:
+- להציג הנחיית Buffett לגבי החזקה/מכירה.
+
+תתי-משימות:
+- אם verdict = "Full Criteria Pass": להציג כרטיס "Buy and Hold" עם הסבר
+- להציג checklist של 3 סיבות למכירה: moat deterioration, management change, better opportunity
+- לעצב כתוכן חינוכי, לא כהמלצה
+
+תוצרים:
+- כרטיס Hold/Sell ב-`src/ui/components.py`
+
+תלות:
+- Tasks E3, F2-F8.
+
+השלמה:
+- משתמש מקבל הנחייה על תקופת החזקה.
+
+Task F11 – AI Summary Card ויפורד: MVP-Full (לאחר ש-MVP-Core יציב)
+מטרה:
+- להציג למשתמש סיכום plain-language של הניתוח — "מה המחשב רואה במניה הזו" — בלי להחליף את שיקול הדעת של המשתמש.
+- זהו ה-single highest-ROI feature שלא היה ב-PRD המקורי: מגדיל engagement, מוסיף ערך מיידי, ומפריד בין Free ל-Pro tier.
+
+תתי-משימות:
+- **בחירת LLM provider**: להשתמש ב-`AI_SUMMARY_PROVIDER` מ-`AppConfig`. ברירת מחדל: OpenAI `gpt-4o-mini` (cost ~$0.002 per call). fallback: Anthropic `claude-haiku`. להגדיר adapter interface `LLMAdapter` שמאפשר החלפת provider ללא שינוי קוד קורא.
+- **Prompt template**: לכתוב `src/ai/prompts/stock_summary.jinja2`. הפרומפט מקבל שדות מ-`AnalysisResult`: `quality_score`, `verdict`, `fair_value`, `mos_percent`, `moat_type`, `key_risks[]`, `key_strengths[]`. אורך תוצאה: 3–4 משפטים. שפה: עברית (ברירת מחדל) או אנגלית לפי `PREFERRED_LANGUAGE`. **אסור** לרשום מחיר יעד או המלצת קנייה — רק ניתוח.
+- **Rate limiting**: לבנות `ai_rate_limiter` שמגביל ל-`AI_SUMMARY_MAX_CALLS_PER_DAY` לפי tier. Free tier: 0 (feature flag off). Pro tier: ללא הגבלה בפועל אבל עם circuit breaker.
+- **Feature flag**: להציג את הכרטיס רק אם `AppConfig.AI_SUMMARY_ENABLED = True` **וגם** `user_tier in ["pro", "advisor"]`. בסביבת dev: ניתן להפעיל ב-`AppConfig` ידנית.
+- **Fallback**: אם ה-API לא זמין (timeout, rate limit, network error): להציג את `E4` explanation text הרגיל ללא הודעת שגיאה מפחידה. הכרטיס מציג `"AI Summary not available"` בלבד.
+- **בדיקה על 10 טיקרים**: לוודא שהתוצאה קוהרנטית, לא חוזרת על עצמה, ולא כותבת "Buy" או "Sell". להוסיף בדיקת רגרסיה פשוטה שבודקת שמילות אזהרה נאסרות לא מופיעות ב-output.
+- **Cost tracking**: לשמור ב-SQLite כל קריאה ל-LLM עם `ticker`, `tokens_used`, `provider`, `timestamp`. לחשוף סיכום ב-data quality dashboard (Task F5.1 / Sprint 8).
+
+תוצרים:
+- `src/ai/llm_adapter.py` (interface + OpenAI implementation)
+- `src/ai/prompts/stock_summary.jinja2`
+- `src/ai/ai_summary_service.py`
+- כרטיס AI Summary ב-`src/ui/components.py` מאחורי feature flag
+
+תלות:
+- Tasks E3, E4, F2, AppConfig (Task A3).
+
+השלמה:
+- כרטיס AI Summary מוצג ב-Pro tier, עובד ב-10 טיקרים שונים, fallback שקט כאשר API לא זמין, cost tracking פעיל.
+
+שלב G – Screener
+
+Task G1 – universe management
+מטרה:
+- להגדיר רשימת טיקרים בסיסית לסריקה.
+
+תתי-משימות:
+- ליצור sample universe
+- לאפשר טעינת רשימה חיצונית
+- לאפשר סינון לפי `market_cap` (micro/small/mid/large/mega)
+
+תוצרים:
+- `src/screener/universe.py`
+
+תלות:
+- Task F1.
+
+השלמה:
+- יש input מסודר ל-screener.
+
+Task G2 – מנוע screener
+מטרה:
+- להריץ ניתוח סדרתי על רשימת טיקרים.
+
+תתי-משימות:
+- loop מסודר על tickers
+- skip על שגיאות
+- צבירת תוצאות
+- סינון לפי תנאים
+- להציג שה-screener הוא שלב shortlist בלבד ולא recommendation engine
+
+תוצרים:
+- `src/screener/screener.py`
+
+תלות:
+- Tasks B7, C8, D5, E4, G1.
+
+השלמה:
+- אפשר לסרוק רשימת מניות בלי קריסה.
+
+Task G3 – progress reporting
+מטרה:
+- למנוע תחושת תקיעה בזמן סריקה.
+
+תתי-משימות:
+- progress bar
+- הודעת סטטוס "מנתח X מתוך Y"
+- הודעת שגיאה ידידותית
+- שמירת תוצאות הביניים ב-`session_state`
+- action bar למסך screener עם import/start/export
+- drill-down משורת תוצאה למסך מניה
+
+תוצרים:
+- הרחבת `app.py` / רכיבי UI
+
+תלות:
+- Task G2.
+
+השלמה:
+- המשתמש רואה שהמערכת חיה ומתקדמת.
+
+Task G4 – export results
+מטרה:
+- לאפשר שימוש פרקטי בתוצאות הסריקה.
+
+תתי-משימות:
+- להכין DataFrame תוצאות
+- export ל-CSV
+- מיון בסיסי ב-UI
+
+תוצרים:
+- export במסך screener
+
+תלות:
+- Task G2.
+
+השלמה:
+- אפשר להוריד shortlist להמשך עבודה.
+
+Task G5 – בדיקות screener
+מטרה:
+- לוודא שהסריקה לא נשברת על טיקרים בעייתיים.
+
+תתי-משימות:
+- test על רשימת טיקרים תקינה
+- test על ticker חסר נתונים
+- test על skip handling
+- test לכך ש-`methodology_mismatch` לא מוצג בטעות כ-`Fail`
+
+תוצרים:
+- `tests/test_screener.py`
+
+תלות:
+- Tasks A5, G2-G4.
+
+השלמה:
+- screener יציב ועמיד לשגיאות צפויות.
+
+שלב H – Hardening ושחרור MVP
+
+Task H1 – cache
+מטרה:
+- לצמצם קריאות כפולות ולשפר זמני תגובה.
+
+תתי-משימות:
+- cache לנתוני טיקר
+- cache לתוצאות ניתוח
+- invalidation בסיסי
+- שכבת SQLite לנתונים היסטוריים עם TTL
+
+תוצרים:
+- `src/data/cache.py`
+
+תלות:
+- Tasks B2-G4.
+
+השלמה:
+- זמן טעינה חוזר מתקצר משמעותית.
+
+Task H2 – polishing UI
+מטרה:
+- ללטש את חוויית המשתמש לפני דמו.
+
+תתי-משימות:
+- שיפור טקסטים
+- שיפור layout
+- טיפול במצבי empty/error
+- הוספת disclaimer בולט
+
+תוצרים:
+- UI מלוטש יותר
+
+תלות:
+- Tasks F1-G4.
+
+השלמה:
+- המוצר נראה מוכן להצגה.
+
+Task H3 – בדיקות ידניות מסכמות
+מטרה:
+- לוודא שכל flow עובד מקצה לקצה.
+
+תתי-משימות:
+- לבדוק מניה איכותית
+- לבדוק מניה חלשה
+- לבדוק מניה עם חוסר נתונים
+- לבדוק מניה עם `methodology_mismatch` (למשל REIT / חברה צעירה)
+- לבדוק screener של 20 tickers
+- לוודא שכל disclaimers, warnings, ו-trademark/licensing notes מוצגים כנדרש לפני דמו חיצוני
+- לוודא ש-`Fair Value` מוצג תמיד כהערכה מבוססת הנחות ולא כעובדה מוחלטת
+
+תוצרים:
+- checklist release
+
+תלות:
+- Tasks H1-H2.
+
+השלמה:
+- ניתן לשחרר MVP לדמו פנימי.
+
+Task H4 – Golden File Tests (Regression Guard)
+מטרה:
+- למנוע drift בתוצאות ניתוח בין גרסאות. מוצר פיננסי שמשנה ניתוחים יכול לגרום נזק אמיתי למשתמשים.
+
+תתי-משימות:
+- לריץ `AnalysisResult` מלא על AAPL, MSFT, JNJ, JPM, SBUX מול נתוני fixtures סטטיים.
+- לשמור תוצאה קאנונית כ-JSON ב-`tests/golden/{ticker}_result.json`.
+- test שטוען `AnalysisResult` נוכחי ל-golden file. אם פייל: CI נכשל עם diff קריא.
+- אם שינוי לוגיקה מכוון משנה תוצאה: עדכון golden file במודעות, אל תעדכן באופן שקט.
+- **מדיניות עדכון golden files**: עדכון golden file דורש PR מפורש עם changelog note שמסביר מה שינה ולמה. אין scripts אוטומטיים לעדכון golden files. PR title חייב לכלול: `[golden-update] ticker: what changed (model v? → v?)`. זה מונע drift בטעות ויוצר עקבות audit.
+- לכלול בבדיקה לפחות `verdict`, `quality_score`, `fair_value`, `mos_percent` (לא בהכרץ על שדות צפיה שמשתנים כמו `current_price`).
+
+תוצרים:
+- `tests/golden/*.json` (5 קבצים)
+- `tests/test_golden_files.py`
+- CI step: `pytest tests/test_golden_files.py` על כל push.
+
+תלות:
+- Tasks A5, E1-E5, G5.
+
+השלמה:
+- CI נכשל אם תוצאת `verdict`, `quality_score`, `fair_value`, או `mos_percent` זחה באופן בלתי מכוון ל-2 מקרי בדיקה או יותר.
+
+Task H5 – Performance Benchmark
+מטרה:
+- למדוד בפועל את ה-KPIs של סעיף 20. בלי מדידה, ה-KPIs הם רק מאוחלות.
+
+תתי-משימות:
+- לכתוב `scripts/benchmark.py`: לרוץ ניתוח על 10 טיקרים שיניים, לחשוב avg + P95 latency לכל ניתוח, להדפיס לקונסול.
+- להריץ פעם אחת ב-cache קר, פעם אחת ב-cold cache (invalidated).
+- להשוות תוצאות ל-targets מסעיף 20: avg < 10s ללא cache, avg < 3s עם cache.
+- לתעד תוצאות ב-`docs/performance_baseline.md` (עדכון לפני כל שחרור MVP או ספרינט).
+
+תוצרים:
+- `scripts/benchmark.py`
+- `docs/performance_baseline.md`
+
+תלות:
+- Tasks H1, B2-B3.
+
+השלמה:
+- יש מספרים מדודים (לא רק מורגש מסובים) שמאששרים את ה-KPIs או מסמנים את הפער לסגירה.
+
+27. סדר ביצוע מקוצר – הרשימה שאיתה עובדים בפועל
+1. A1-A8 (כולל A8 – החלטות יסוד + FMP וולידציה)
+2. B1-B7
+3. C1-C11
+4. D1-D5 (כולל D2.1, D3.3)
+5. E1-E5
+6. F1-F6
+7. F7-F11 (F11 = AI Summary Card, מאחורי feature flag)
+8. G1-G5
+9. H1-H5 (H4 = Golden Files, H5 = Performance Benchmark)
+
+28. חוק עצירה בין שלבים
+לא מתקדמים לשלב הבא עד שמתקיימים כל התנאים:
+- הקוד רץ
+- הבדיקות של השלב עוברות
+- אין שגיאות import
+- יש פלט קריא למשתמש או למפתח
+- ברור מה הושלם ומה עדיין לא
+
+29. מבדלים אסטרטגיים — מ-"טוב מאוד" ל-"הטוב ביותר בשוק"
+סעיף זה אינו חלק מ-scope ה-MVP אלא מפת דרכים אסטרטגית שמתגבשת תוך כדי שימוש במוצר.
+הסעיפים מסודרים לפי עדיפות עסקית ולא לפי סדר מימוש.
+
+29.1 Hebrew-First Educational Content Ecosystem
+- **Moat**: אין אף מתחרה שמציע value investing education בעברית עם כלי אנליזה מובנה. GuruFocus, Simply Wall St, Stock Rover — אנגלית בלבד. שוק של 9M אנשים שאף player גלובלי לא ישקיע לבנות עבורו.
+- **יעד**: ספרייה של 50+ מאמרים חינוכיים בעברית (מה זה ROIC, למה MOS חשוב, איך לקרוא דוח כספי). כל מאמר מקושר ל-metric הרלוונטי בתוך הכלי כ-contextual help.
+- **תזמון**: פרויקט תוכן מקביל שמתחיל ברגע שה-MVP עובד. לא תלוי בקוד — תלוי בכתיבה.
+- **KPI**: 20 מאמרים תוך 3 חודשים מהשקה. 50 מאמרים תוך 6 חודשים. כל metric card ב-UI מקושר לפחות למאמר אחד.
+
+29.2 "Show Your Work" — Transparency as Core UX
+- **Moat**: GuruFocus מראה DCF result. Simply Wall St מראה Snowflake. אף אחד לא מראה כל שלב בחישוב באופן שמשתמש מתחיל יכול לעקוב אחריו.
+- **יישום**: המשתמש לוחץ על Fair Value → רואה visual pipeline אינטראקטיבי: EPS₀ → g_selected → g_final (after windage) → Future EPS → Future P/E → Future Price → MARR discount → Fair Value → MOS. כל שלב ניתן ללחיצה וליניארי. Sensitivity Analysis (כבר ב-backlog) מעוצב כ-core experience ולא premium add-on.
+- **הבדל מהמתחרים**: כש-GuruFocus מראה "Intrinsic Value: $150" ואנחנו מראים "הנה בדיוק למה $150, ואם תשנה הנחת צמיחה ב-2% זה הופך ל-$130" — ההבדל הוא בין כלי לבין מורה.
+- **תלות טכנית**: Sensitivity Analysis task מה-backlog + MARR slider. Post-MVP אבל design מתחיל ב-Sprint 10.
+
+29.3 Investment Thesis Builder
+- **Moat**: אף מתחרה לא עוזר למשתמש לבנות, לתעד ולעקוב אחרי thesis מובנית. WallStreetZen נותן score, GuruFocus נותן מספרים — אף אחד לא מתעד את החשיבה.
+- **יישום**: הרחבה טבעית של `business_model_note` ו-friction-by-design. המשתמש בונה thesis מלא: למה אני מאמין בעסק, מה הסיכונים, מה יגרום לי למכור, מה מחיר הכניסה. Thesis נשמר ב-DB ומוצג לאחר שנה: "הנה מה שכתבת, הנה מה שקרה, הנה מה שהשתנה."
+- **Data model (רעיון בלבד)**: `InvestmentThesis(ticker, user_id, why_i_believe, key_risks, sell_triggers, entry_price, created_at)` + `ThesisReview(thesis_id, review_date, what_changed, still_valid: bool)`.
+- **תזמון**: Post-MVP. מתחבר טבעי ל-Portfolio Tracking מ-Sprint 10.
+
+29.4 Backtesting as Trust Builder
+- **Moat**: "מניות שקיבלו Full Criteria Pass ב-2020 החזירו בממוצע X% עד 2025 לעומת S&P 500 שהחזיר Y%" — זו ההוכחה הכי חזקה שהמתודולוגיה עובדת. Stock Rover מפרסם backtesting results כחלק מהשיווק.
+- **יישום**: groundwork ב-Sprint 10. script שמריץ את ה-engine על fixtures היסטוריים (2015–2020) ומחשב hypothetical returns לשנים שאחרי.
+- **חשוב**: disclaimer ברור: "תוצאות עבר אינן מעידות על עתיד. בדיקה מבוססת נתונים היסטוריים בלבד."
+- **קשר לשיווק**: Content Engine מ-Sprint 9B יכול לפרסם backtesting summaries כתוכן שבועי.
+
+29.5 תזמון מומלץ
+| מבדל | מתי מתחיל | תלוי ב- |
+|---|---|---|
+| Hebrew Content | מיד אחרי MVP working | כתיבה בלבד, לא קוד |
+| Show Your Work UX | Sprint 10 design | Sensitivity Analysis task |
+| Thesis Builder | Post-Sprint 10 | Portfolio Tracking |
+| Backtesting | Sprint 10 groundwork | Historical fixtures + engine |
+
+30. סיכום PRD
+המסמך הזה מוכן לפיתוח.
+ה-5% שנותרו הם דברים שלא ניתן לתכנן — הם מתגלים רק מתוך שימוש אמיתי של משתמשים אמיתיים.
+הצעד הבא: להפסיק לשפר את ה-PRD ולהתחיל לבנות. Sprint 0 → Task A1.
+

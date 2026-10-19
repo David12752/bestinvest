@@ -1,0 +1,12 @@
+{
+  "ticker": "MISMATCH",
+  "company_name": "Currency Mismatch Ltd",
+  "currency": "EUR",
+  "price_currency": "USD",
+  "sector": "Industrials",
+  "statements_period": "annual",
+  "statements": [
+    {"year": 2024, "eps": 1.8, "revenue": 2500000000, "equity": 700000000, "fcf": 180000000}
+  ],
+  "metadata": {"provider": "fixture", "source_confidence": 0.8, "currency_mismatch": true}
+}

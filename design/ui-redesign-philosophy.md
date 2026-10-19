@@ -1,0 +1,11 @@
+# Signal Modernism
+
+Signal Modernism treats interface design as a high-trust financial instrument rather than a collection of widgets. Space must feel deliberate, expensive, and calm: large editorial headlines sit against disciplined grids, while supporting elements float inside layered dark surfaces with glass-like depth. The composition should communicate conviction immediately, as if it were meticulously crafted over countless hours by someone with master-level control of visual hierarchy and product rhythm.
+
+Color is used sparingly and strategically. The base is deep midnight with subtle blue-green atmospherics, then small bursts of mint, steel blue, and muted gold act as signals rather than decoration. These accents must feel painstakingly calibrated, never noisy. Every glow, border, shadow, and gradient should read as the product of deep expertise and painstaking attention, creating a premium environment that feels contemporary without borrowing generic fintech clichés.
+
+Scale and rhythm are defined by contrast: oversized serif statements establish authority, monospaced metadata grounds the system in analytical credibility, and compact sans-serif body text keeps interaction effortless. Visual cadence matters. Large moments of quiet should be followed by dense but controlled information clusters. This pacing must look meticulously refined, the kind of execution that suggests endless rounds of expert polishing rather than quick assembly.
+
+Composition should privilege separation of thought. Quality, valuation, checklist friction, and data provenance each need their own visual territory, yet the overall interface must still feel continuous and fluent. Cards should behave like instruments on a console, not boxes on a page. Navigation should feel architectural, and every transition between panels should imply intentional movement through a research workflow designed with master-level execution.
+
+Decoration is only acceptable when it strengthens meaning. Background atmospherics, field-like patterns, or generative textures should whisper about markets, probability, and hidden structure without becoming literal charts. Text remains minimal and visual-first. The work must feel painstakingly shaped, relentlessly edited, and crafted to a museum-grade standard of digital product design — modern, memorable, and unmistakably premium.

@@ -1,0 +1,16 @@
+Metadata-Version: 2.4
+Name: bestinvest
+Version: 0.1.0
+Summary: BestInvest analysis engine
+Requires-Python: >=3.11
+Requires-Dist: aiohttp<4.0,>=3.11
+Requires-Dist: black<26.0,>=25.1
+Requires-Dist: numpy<3.0,>=2.2
+Requires-Dist: pandas<3.0,>=2.2
+Requires-Dist: plotly<7.0,>=6.0
+Requires-Dist: pydantic<3.0,>=2.11
+Requires-Dist: pydantic-settings<3.0,>=2.8
+Requires-Dist: python-dotenv<2.0,>=1.0
+Requires-Dist: sentry-sdk<3.0,>=2.24
+Requires-Dist: streamlit<2.0,>=1.43
+Requires-Dist: yfinance<0.3.0,>=0.2.55

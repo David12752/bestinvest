@@ -1,0 +1,11 @@
+{
+  "ticker": "AAPL",
+  "overall_verdict": "Fail",
+  "business_quality_score": 30,
+  "business_quality_label": "Fail",
+  "valuation_score": 0,
+  "valuation_label": "Overpriced",
+  "fair_value": null,
+  "mos_percent": null,
+  "data_source": "fixture"
+}

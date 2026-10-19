@@ -1,0 +1,17 @@
+METRIC_TOOLTIPS = {
+    'eps_growth': 'Annual EPS growth measures how consistently earnings per share expanded over time.',
+    'revenue_growth': 'Revenue growth shows whether the business is compounding its top line.',
+    'equity_growth': 'Equity growth acts as a proxy for internal value creation over time.',
+    'fcf_growth': 'Free cash flow growth shows how much real cash generation is improving.',
+    'roic': 'ROIC estimates how efficiently management turns invested capital into after-tax operating profit.',
+    'roe': 'ROE is a fallback profitability signal, especially useful when ROIC is less meaningful.',
+    'debt_fcf': 'Debt / FCF estimates how many years of current free cash flow would be needed to cover long-term debt.',
+    'earnings_stability': 'Earnings stability penalizes frequent losses and highly volatile EPS histories.',
+    'moat_proxy': 'Moat proxy combines ROIC consistency with gross margin stability or improvement.',
+    'current_ratio': 'Current ratio is a basic liquidity check comparing short-term assets to short-term liabilities.',
+    'graham_number': 'The Graham Number is a classic value-investing yardstick based on EPS and book value per share.',
+    'fair_value': 'Fair value is a conservative present-value estimate based on growth, future P/E, and required return.',
+    'mos': 'Margin of safety is the discounted buy-below price set at 50% of fair value in the MVP.',
+    'payback': 'Payback time estimates how quickly projected free cash flows can justify the current market value.',
+    'benchmark': 'Benchmark context compares the stock to S&P 500 / SPY only as learning context, not as a pass-fail rule.',
+}

@@ -1,0 +1,11 @@
+{
+  "ticker": "TTM1",
+  "company_name": "TTM Mix Inc",
+  "currency": "USD",
+  "sector": "Technology",
+  "statements_period": "ttm",
+  "statements": [
+    {"year": 2024, "eps": 3.2, "revenue": 5600000000, "equity": 1200000000, "fcf": 620000000}
+  ],
+  "metadata": {"provider": "fixture", "source_confidence": 0.55, "contains_ttm": true}
+}

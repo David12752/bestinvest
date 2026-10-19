@@ -1,0 +1,14 @@
+{
+  "ticker": "AAPL",
+  "company_name": "Apple Inc.",
+  "currency": "USD",
+  "sector": "Technology",
+  "market_cap": 2980000000000,
+  "current_price": 198.5,
+  "statements_period": "annual",
+  "statements": [
+    {"year": 2024, "eps": 6.43, "revenue": 391035000000, "equity": 62146000000, "fcf": 108807000000},
+    {"year": 2023, "eps": 6.13, "revenue": 383285000000, "equity": 62146000000, "fcf": 99584000000}
+  ],
+  "metadata": {"provider": "fixture", "source_confidence": 0.98}
+}

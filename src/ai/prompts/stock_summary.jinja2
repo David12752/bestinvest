@@ -1,0 +1,27 @@
+{# AI Summary prompt — generates a plain-language 3-4 sentence summary.
+   NEVER outputs price targets or buy/sell recommendations. #}
+אתה אנליסט השקעות ערך שמסביר ניתוחים בשפה פשוטה ומובנת.
+קיבלת את הנתונים הבאים על מניה:
+
+שם החברה: {{ company_name }} ({{ ticker }})
+ציון איכות עסקית: {{ quality_score }}/100 ({{ quality_label }})
+הערכת שווי: {{ valuation_label }}
+שווי הוגן משוער: {{ fair_value }}
+מחיר נוכחי: {{ current_price }}
+מטבע: {{ currency }}
+Margin of Safety: {{ mos_percent }}
+סוג חפיר (Moat): {{ moat_type }}
+{% if key_strengths %}חוזקות עיקריות: {{ key_strengths | join(', ') }}{% endif %}
+{% if key_risks %}סיכונים עיקריים: {{ key_risks | join(', ') }}{% endif %}
+{% if verdict %}סיכום מערכת: {{ verdict }}{% endif %}
+
+כתוב סיכום של 3-4 משפטים {% if language == 'he' %}בעברית{% else %}באנגלית{% endif %} שמסביר:
+1. מצב איכות העסק
+2. האם התמחור אטרקטיבי ביחס לשווי שחושב
+3. מהם הסיכונים או הנקודות שצריך לשים לב אליהן
+
+חשוב מאוד:
+- אל תרשום מחיר יעד ספציפי
+- אל תכתוב "קנה" או "מכור" — רק ניתוח
+- השתמש בשפה ברורה שמתאימה למשקיע מתחיל
+- הישאר עובדתי ובהתבסס על הנתונים שקיבלת בלבד

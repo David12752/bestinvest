@@ -1,0 +1,13 @@
+{
+  "ticker": "SBUX",
+  "company_name": "Starbucks Corporation",
+  "currency": "USD",
+  "sector": "Consumer Defensive",
+  "market_cap": 105000000000,
+  "current_price": 92.0,
+  "statements_period": "annual",
+  "statements": [
+    {"year": 2024, "eps": 3.55, "revenue": 36176000000, "equity": -7865000000, "fcf": 4790000000}
+  ],
+  "metadata": {"provider": "fixture", "source_confidence": 0.94, "negative_equity_flag": true}
+}

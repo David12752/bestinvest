@@ -1,0 +1,13 @@
+{
+  "ticker": "JPM",
+  "company_name": "JPMorgan Chase & Co.",
+  "currency": "USD",
+  "sector": "Financial Services",
+  "market_cap": 560000000000,
+  "current_price": 201.0,
+  "statements_period": "annual",
+  "statements": [
+    {"year": 2024, "eps": 19.76, "revenue": 158100000000, "equity": 344000000000, "fcf": null}
+  ],
+  "metadata": {"provider": "fixture", "source_confidence": 0.93, "sector_financial_flag": true}
+}

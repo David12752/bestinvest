@@ -1,0 +1,19 @@
+{
+  "ticker": "MSFT",
+  "company_name": "Microsoft Corporation",
+  "currency": "USD",
+  "sector": "Technology",
+  "market_cap": 180,
+  "current_price": 28.0,
+  "analyst_growth_estimate": 0.10,
+  "statements_period": "annual",
+  "statements": [
+    {"year": 2019, "eps": 5.67, "revenue": 100.0, "equity": 120.0, "fcf": 22.0, "operating_income": 36.0, "pretax_income": 45.0, "tax_expense": 9.0, "cash_and_equivalents": 10.0, "current_assets": 250.0, "current_liabilities": 100.0, "total_liabilities": 180.0, "long_term_debt": 60.0, "depreciation_amortization": 8.0, "capex": 6.0, "shares_outstanding": 10.0, "gross_margin": 0.65, "book_value_per_share": 24.0, "pe_ratio": 18.0, "pb_ratio": 4.2},
+    {"year": 2020, "eps": 6.35, "revenue": 112.0, "equity": 134.4, "fcf": 24.6, "operating_income": 40.3, "pretax_income": 50.4, "tax_expense": 10.1, "cash_and_equivalents": 10.0, "current_assets": 260.0, "current_liabilities": 100.0, "total_liabilities": 185.0, "long_term_debt": 60.0, "depreciation_amortization": 8.2, "capex": 6.2, "shares_outstanding": 10.0, "gross_margin": 0.65, "book_value_per_share": 26.88, "pe_ratio": 18.0, "pb_ratio": 4.0},
+    {"year": 2021, "eps": 7.11, "revenue": 125.44, "equity": 150.53, "fcf": 27.55, "operating_income": 45.14, "pretax_income": 56.42, "tax_expense": 11.28, "cash_and_equivalents": 10.0, "current_assets": 270.0, "current_liabilities": 105.0, "total_liabilities": 190.0, "long_term_debt": 60.0, "depreciation_amortization": 8.4, "capex": 6.4, "shares_outstanding": 10.0, "gross_margin": 0.65, "book_value_per_share": 30.11, "pe_ratio": 18.0, "pb_ratio": 3.8},
+    {"year": 2022, "eps": 7.96, "revenue": 140.49, "equity": 168.59, "fcf": 30.86, "operating_income": 50.56, "pretax_income": 63.2, "tax_expense": 12.64, "cash_and_equivalents": 10.0, "current_assets": 280.0, "current_liabilities": 110.0, "total_liabilities": 196.0, "long_term_debt": 60.0, "depreciation_amortization": 8.6, "capex": 6.6, "shares_outstanding": 10.0, "gross_margin": 0.65, "book_value_per_share": 33.72, "pe_ratio": 18.0, "pb_ratio": 3.6},
+    {"year": 2023, "eps": 8.92, "revenue": 157.35, "equity": 188.82, "fcf": 34.57, "operating_income": 56.63, "pretax_income": 70.79, "tax_expense": 14.16, "cash_and_equivalents": 10.0, "current_assets": 290.0, "current_liabilities": 115.0, "total_liabilities": 202.0, "long_term_debt": 60.0, "depreciation_amortization": 8.8, "capex": 6.8, "shares_outstanding": 10.0, "gross_margin": 0.65, "book_value_per_share": 37.76, "pe_ratio": 18.0, "pb_ratio": 3.4},
+    {"year": 2024, "eps": 10.0, "revenue": 176.23, "equity": 211.48, "fcf": 38.72, "operating_income": 63.43, "pretax_income": 79.29, "tax_expense": 15.86, "cash_and_equivalents": 10.0, "current_assets": 300.0, "current_liabilities": 120.0, "total_liabilities": 208.0, "long_term_debt": 60.0, "depreciation_amortization": 9.0, "capex": 7.0, "shares_outstanding": 10.0, "gross_margin": 0.65, "book_value_per_share": 42.3, "pe_ratio": 18.0, "pb_ratio": 3.2}
+  ],
+  "metadata": {"provider": "fixture", "source_confidence": 0.97}
+}

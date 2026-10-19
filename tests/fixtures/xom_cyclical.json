@@ -1,0 +1,13 @@
+{
+  "ticker": "XOM",
+  "company_name": "Exxon Mobil Corporation",
+  "currency": "USD",
+  "sector": "Energy",
+  "market_cap": 480000000000,
+  "current_price": 118.0,
+  "statements_period": "annual",
+  "statements": [
+    {"year": 2024, "eps": 8.12, "revenue": 344582000000, "equity": 207000000000, "fcf": 32800000000}
+  ],
+  "metadata": {"provider": "fixture", "source_confidence": 0.9, "cyclical_sector_flag": true}
+}

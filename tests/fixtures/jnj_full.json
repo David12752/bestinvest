@@ -1,0 +1,19 @@
+{
+  "ticker": "JNJ",
+  "company_name": "Johnson & Johnson",
+  "currency": "USD",
+  "sector": "Healthcare",
+  "market_cap": 2500,
+  "current_price": 30.0,
+  "analyst_growth_estimate": 0.08,
+  "statements_period": "annual",
+  "statements": [
+    {"year": 2019, "eps": 4.97, "revenue": 100.0, "equity": 100.0, "fcf": 31.05, "operating_income": 24.0, "pretax_income": 30.0, "tax_expense": 6.0, "cash_and_equivalents": 10.0, "current_assets": 220.0, "current_liabilities": 100.0, "total_liabilities": 150.0, "long_term_debt": 120.0, "depreciation_amortization": 5.0, "capex": 4.0, "shares_outstanding": 8.0, "gross_margin": 0.58, "book_value_per_share": 12.0, "pe_ratio": 17.0, "pb_ratio": 2.4},
+    {"year": 2020, "eps": 5.47, "revenue": 110.0, "equity": 110.0, "fcf": 34.16, "operating_income": 26.4, "pretax_income": 33.0, "tax_expense": 6.6, "cash_and_equivalents": 10.0, "current_assets": 225.0, "current_liabilities": 100.0, "total_liabilities": 153.0, "long_term_debt": 120.0, "depreciation_amortization": 5.1, "capex": 4.1, "shares_outstanding": 8.0, "gross_margin": 0.58, "book_value_per_share": 13.0, "pe_ratio": 17.0, "pb_ratio": 2.3},
+    {"year": 2021, "eps": 6.02, "revenue": 121.0, "equity": 121.0, "fcf": 37.58, "operating_income": 29.04, "pretax_income": 36.3, "tax_expense": 7.26, "cash_and_equivalents": 10.0, "current_assets": 230.0, "current_liabilities": 102.0, "total_liabilities": 156.0, "long_term_debt": 120.0, "depreciation_amortization": 5.2, "capex": 4.2, "shares_outstanding": 8.0, "gross_margin": 0.58, "book_value_per_share": 14.0, "pe_ratio": 17.0, "pb_ratio": 2.2},
+    {"year": 2022, "eps": 6.62, "revenue": 133.1, "equity": 133.1, "fcf": 41.34, "operating_income": 31.94, "pretax_income": 39.93, "tax_expense": 7.99, "cash_and_equivalents": 10.0, "current_assets": 235.0, "current_liabilities": 104.0, "total_liabilities": 159.0, "long_term_debt": 120.0, "depreciation_amortization": 5.3, "capex": 4.3, "shares_outstanding": 8.0, "gross_margin": 0.58, "book_value_per_share": 15.0, "pe_ratio": 17.0, "pb_ratio": 2.1},
+    {"year": 2023, "eps": 7.28, "revenue": 146.41, "equity": 146.41, "fcf": 45.47, "operating_income": 35.13, "pretax_income": 43.92, "tax_expense": 8.78, "cash_and_equivalents": 10.0, "current_assets": 242.0, "current_liabilities": 106.0, "total_liabilities": 162.0, "long_term_debt": 120.0, "depreciation_amortization": 5.4, "capex": 4.4, "shares_outstanding": 8.0, "gross_margin": 0.58, "book_value_per_share": 16.0, "pe_ratio": 17.0, "pb_ratio": 2.0},
+    {"year": 2024, "eps": 8.0, "revenue": 161.05, "equity": 161.05, "fcf": 50.02, "operating_income": 38.64, "pretax_income": 48.3, "tax_expense": 9.66, "cash_and_equivalents": 10.0, "current_assets": 250.0, "current_liabilities": 108.0, "total_liabilities": 165.0, "long_term_debt": 120.0, "depreciation_amortization": 5.5, "capex": 4.5, "shares_outstanding": 8.0, "gross_margin": 0.58, "book_value_per_share": 17.0, "pe_ratio": 17.0, "pb_ratio": 1.9}
+  ],
+  "metadata": {"provider": "fixture", "source_confidence": 0.96}
+}

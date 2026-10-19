@@ -1,0 +1,11 @@
+{
+  "ticker": "PART",
+  "company_name": "Partial Data Corp",
+  "currency": "USD",
+  "sector": "Technology",
+  "statements_period": "annual",
+  "statements": [
+    {"year": 2024, "eps": null, "revenue": 1200000000, "equity": null, "fcf": -15000000}
+  ],
+  "metadata": {"provider": "fixture", "source_confidence": 0.42, "missing_fields": ["eps", "equity"]}
+}

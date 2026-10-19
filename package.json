@@ -1,0 +1,25 @@
+{
+  "name": "bestinvest",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BestInvest desktop MVP built with Electron, React, and a Python analysis engine.",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"npm:dev:python\" \"npm:dev:electron\"",
+    "dev:python": "C:/Users/דוד/Desktop/BestInvest/.venv/Scripts/python.exe -m streamlit run app.py --server.headless true --server.port 8501",
+    "dev:electron": "wait-on tcp:8501 && electron .",
+    "start": "electron .",
+    "build": "echo No build needed - Electron loads Streamlit directly"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.4.1",
+    "concurrently": "^9.1.2",
+    "electron": "^36.0.0",
+    "vite": "^6.3.1",
+    "wait-on": "^8.0.3"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "ticker": "JNJ",
+  "overall_verdict": "Watch – wait for a better price",
+  "business_quality_score": 91,
+  "business_quality_label": "Pass",
+  "valuation_score": 63,
+  "valuation_label": "Fair",
+  "fair_value": 42.5,
+  "mos_percent": 29.41,
+  "data_source": "fixture"
+}
