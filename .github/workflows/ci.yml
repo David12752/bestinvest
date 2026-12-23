@@ -1,8 +1,9 @@
 name: CI
 
 on:
-  push:
-  pull_request:
+  # Manual only (owner cost rule, 2026-12-15): runs are started by hand,
+  # never by a push or a pull request. The checks run locally before every merge.
+  workflow_dispatch:
 
 jobs:
   python-checks:
